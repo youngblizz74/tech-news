@@ -13,14 +13,19 @@
 </head>
 <body>
   <div class="ambient-glow"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="JOSETECH SPORT TIPS home">
-      <span class="brand-mark">J</span>
-      <span>JOSETECH <b>SPORT TIPS</b></span>
-    </a>
-    <button class="icon-button" id="searchToggle" aria-label="Fungua utafutaji">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+  <header class="floating-header">
+    <button class="header-icon menu-trigger" id="settingsToggle" aria-label="Fungua mipangilio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
+    <a class="brand" href="#home" aria-label="JOSETECH SPORT TIPS home">
+      <span class="brand-mark">J</span><span>JOSETECH <b>SPORT TIPS</b></span>
+    </a>
+    <div class="header-actions">
+      <button class="header-icon" id="searchToggle" aria-label="Tafuta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="profile-trigger" id="profileToggle" aria-label="Fungua wasifu">JS</button>
+    </div>
   </header>
 
   <main id="app">
@@ -64,9 +69,9 @@
       <p class="notice">Uchambuzi ni wa taarifa za michezo na elimu ya takwimu; si ahadi ya matokeo.</p>
     </section>
 
-    <section class="page" id="profile">
+    <section class="page" id="settings">\n      <div class="page-heading"><p class="eyebrow">AKAUNTI NA PROGRAMU</p><h1>Mipangilio<span class="lime-dot">.</span></h1><p class="muted">Dhibiti mapendeleo yako ya JOSETECH.</p></div>\n      <div class="settings-profile"><div class="profile-avatar">JS</div><div><strong>Mgeni</strong><span class="muted">Akaunti ya JOSETECH</span></div></div>\n      <div class="settings-section"><h3>AKAUNTI</h3><button class="settings-row" id="googleSignIn"><span class="google-g">G</span><span><b>Endelea na Google</b><small>Njia pekee ya kuingia</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◉</span><span><b>Wasifu wangu</b><small>Jina na picha ya akaunti</small></span><strong>›</strong></button></div>\n      <div class="settings-section"><h3>MAPENDELEO</h3><button class="settings-row"><span class="settings-symbol">◷</span><span><b>Arifa za mechi</b><small>Habari na vikumbusho vya mechi</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◎</span><span><b>Lugha</b><small>Kiswahili</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◐</span><span><b>Muonekano</b><small>Mandhari ya giza</small></span><strong>›</strong></button></div>\n      <div class="settings-section"><h3>TAARIFA</h3><button class="settings-row"><span class="settings-symbol">ⓘ</span><span><b>Kuhusu JOSETECH</b><small>Toleo na maelezo ya programu</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">▤</span><span><b>Faragha na masharti</b><small>Sera za matumizi</small></span><strong>›</strong></button></div>\n      <button class="settings-back" data-go="home">← Rudi Home</button>\n    </section>\n\n    <section class="page" id="profile">
       <div class="page-heading"><p class="eyebrow">AKAUNTI YAKO</p><h1>Wasifu<span class="lime-dot">.</span></h1></div>
-      <div class="profile-card"><div class="profile-avatar">JS</div><h2>Mgeni</h2><p class="muted">Karibu JOSETECH SPORT TIPS</p><button class="primary-button" id="signInInfo">Ingia hivi karibuni</button></div>
+      <div class="profile-card"><div class="profile-avatar">JS</div><h2>Mgeni</h2><p class="muted">Karibu JOSETECH SPORT TIPS</p><button class="primary-button google-button" id="googleSignInProfile"><span class="google-g">G</span> Endelea na Google</button></div>
       <div class="settings-list"><button><span>⚙</span> Mipangilio <b>›</b></button><button><span>◈</span> Kuhusu sisi <b>›</b></button><button><span>ⓘ</span> Faragha na masharti <b>›</b></button></div>
     </section>
   </main>
