@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0f0e" />
+  <meta name="description" content="JOSETECH SPORT TIPS — matokeo, ratiba na uchambuzi wa michezo." />
+  <title>JOSETECH SPORT TIPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="JOSETECH SPORT TIPS home">
+      <span class="brand-mark">J</span>
+      <span>JOSETECH <b>SPORT TIPS</b></span>
+    </a>
+    <button class="icon-button" id="searchToggle" aria-label="Fungua utafutaji">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    </button>
+  </header>
+
+  <main id="app">
+    <section class="page active" id="home">
+      <div class="welcome-row">
+        <div><p class="eyebrow">JUMATATU, 26 DESEMBA</p><h1>Habari za michezo<span class="lime-dot">.</span></h1><p class="muted">Fuata kinachoendelea kwenye ulimwengu wa soka.</p></div>
+        <div class="avatar">JS</div>
+      </div>
+      <label class="search-box hidden" id="searchBox"><span>⌕</span><input id="searchInput" placeholder="Tafuta timu au ligi..." /></label>
+      <div class="section-heading"><h2>Michezo</h2><button class="text-button" data-go="scores">Tazama yote <span>↗</span></button></div>
+      <div class="sport-pills"><button class="sport-pill selected">⚽ Soka</button><button class="sport-pill">🏀 Kikapu</button><button class="sport-pill">🎾 Tenisi</button></div>
+      <article class="hero-card">
+        <div class="hero-top"><span class="live-label"><i></i> KITUO CHA MECHI</span><span class="league-label">MECHI ZINAZOFUATA</span></div>
+        <div class="hero-match">
+          <div class="team"><div class="team-badge badge-red">ARS</div><strong>Arsenal</strong><small>Nyumbani</small></div>
+          <div class="match-time"><strong>20:00</strong><span>26 Des</span><b>VS</b></div>
+          <div class="team"><div class="team-badge badge-blue">CHE</div><strong>Chelsea</strong><small>Ugenini</small></div>
+        </div>
+        <div class="hero-footer"><span>Premier League</span><button data-go="scores">Maelezo ya mechi <b>→</b></button></div>
+      </article>
+      <div class="section-heading"><h2>Muhtasari wa leo</h2><span class="muted tiny">RATIBA</span></div>
+      <div class="match-list" id="homeMatches"></div>
+      <div class="section-heading"><h2>Habari mpya</h2><button class="text-button" data-go="analysis">Soma zaidi <span>↗</span></button></div>
+      <article class="news-card"><div class="news-art"><span>SPORT<br>UPDATE</span></div><div class="news-copy"><span class="eyebrow">UCHAMBUZI · DAKIKA 4</span><h3>Karibu kwenye kituo chako cha habari za michezo</h3><p class="muted">Ratiba, takwimu na taarifa muhimu za soka sehemu moja.</p></div></article>
+    </section>
+
+    <section class="page" id="scores">
+      <div class="page-heading"><p class="eyebrow">MATOKEO NA RATIBA</p><h1>Mechi <span class="lime-dot">.</span></h1><p class="muted">Chagua siku na ufuatilie mechi zako.</p></div>
+      <div class="date-strip"><button class="date active"><b>26</b><span>Leo</span></button><button class="date"><b>27</b><span>Kesho</span></button><button class="date"><b>28</b><span>Jumatatu</span></button><button class="date"><b>29</b><span>Jumanne</span></button><button class="date"><b>30</b><span>Jumatano</span></button></div>
+      <div class="filter-row"><button class="filter active">Zote</button><button class="filter">Live</button><button class="filter">Zinakuja</button><button class="filter">Zimeisha</button></div>
+      <div class="section-heading"><h2>Premier League</h2><span class="muted tiny">ENGLAND</span></div>
+      <div class="match-list" id="allMatches"></div>
+      <p class="notice">Haya ni maelezo ya mfano ya muonekano. Matokeo ya moja kwa moja yataonekana baada ya kuunganishwa na chanzo halisi cha data za michezo.</p>
+    </section>
+
+    <section class="page" id="analysis">
+      <div class="page-heading"><p class="eyebrow">TAKWIMU NA TAARIFA</p><h1>Uchambuzi<span class="lime-dot">.</span></h1><p class="muted">Maarifa ya mchezo kwa lugha rahisi.</p></div>
+      <article class="insight-card"><span class="insight-icon">✳</span><div><span class="eyebrow">JOSETECH INSIGHT</span><h2>Angalia zaidi ya matokeo</h2><p class="muted">Linganisha mwenendo wa timu, nafasi zilizotengenezwa na uimara wa safu za ulinzi.</p></div></article>
+      <div class="section-heading"><h2>Vipengele vya uchambuzi</h2></div>
+      <div class="analysis-grid"><article class="stat-card"><span class="stat-icon">↗</span><b>Mwenendo wa timu</b><p class="muted">Matokeo ya mechi zilizopita.</p></article><article class="stat-card"><span class="stat-icon">◎</span><b>Takwimu za mechi</b><p class="muted">Umiliki, mashuti na kona.</p></article><article class="stat-card"><span class="stat-icon">⌁</span><b>Wachezaji</b><p class="muted">Uchezaji na mchango wao.</p></article><article class="stat-card"><span class="stat-icon">▤</span><b>Habari</b><p class="muted">Taarifa kutoka ulimwengu wa soka.</p></article></div>
+      <p class="notice">Uchambuzi ni wa taarifa za michezo na elimu ya takwimu; si ahadi ya matokeo.</p>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="page-heading"><p class="eyebrow">AKAUNTI YAKO</p><h1>Wasifu<span class="lime-dot">.</span></h1></div>
+      <div class="profile-card"><div class="profile-avatar">JS</div><h2>Mgeni</h2><p class="muted">Karibu JOSETECH SPORT TIPS</p><button class="primary-button" id="signInInfo">Ingia hivi karibuni</button></div>
+      <div class="settings-list"><button><span>⚙</span> Mipangilio <b>›</b></button><button><span>◈</span> Kuhusu sisi <b>›</b></button><button><span>ⓘ</span> Faragha na masharti <b>›</b></button></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Urambazaji mkuu">
+    <button class="nav-item active" data-go="home"><span class="nav-icon">⌂</span><span>Nyumbani</span></button>
+    <button class="nav-item" data-go="scores"><span class="nav-icon">◷</span><span>Mechi</span></button>
+    <button class="nav-item" data-go="analysis"><span class="nav-icon">▥</span><span>Uchambuzi</span></button>
+    <button class="nav-item" data-go="profile"><span class="nav-icon">◉</span><span>Wasifu</span></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
