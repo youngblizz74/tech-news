@@ -23,8 +23,13 @@ Never put an actual API key in browser code or commit it to GitHub. `.env.exampl
 
 ## Data behavior
 
-- Fixtures and standings are requested from API-FOOTBALL through `api/football.js`; the key remains server-side.
+- Fixtures, live scores, standings and match predictions are requested from API-FOOTBALL through `api/football.js`; the key remains server-side.
 - The site shows a short refresh interval, the Africa/Dar_es_Salaam timezone and a visible status message.
 - A provider error or missing key is shown in the page, with demo samples clearly labeled rather than represented as live data.
 - Analysis percentages are provider predictions when present. They are estimates, not guaranteed results or betting advice.
 - API availability, coverage, season support and request limits depend on the API provider and account plan.
+
+
+## Direct navigation
+
+Vercel rewrites clean paths to the single-page app: `/home`, `/live`, `/matches`, `/leagues`, `/analysis`, `/tips`, `/news` and `/profile`. Match analysis can be shared with `?league=...&match=...`. News and account-specific profile features remain clear placeholders until verified providers and a secure account system are connected.

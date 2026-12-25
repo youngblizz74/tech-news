@@ -49,10 +49,10 @@ export default async function handler(req, res) {
   }
 
   const { type, league, season, fixture } = req.query || {};
-  if (!['fixtures', 'standings', 'analysis'].includes(type)) {
+  if (!['fixtures', 'standings', 'analysis', 'live'].includes(type)) {
     return send(res, 400, { error: 'Aina ya taarifa haijulikani.' });
   }
-  if (type !== 'analysis' && (!LEAGUE_IDS.has(String(league)) || !/^\d{4}$/.test(String(season)))) {
+  if (['fixtures', 'standings'].includes(type) && (!LEAGUE_IDS.has(String(league)) || !/^\d{4}$/.test(String(season)))) {
     return send(res, 400, { error: 'Ligi au msimu haukubaliki.' });
   }
   if (type === 'analysis' && !/^\d+$/.test(String(fixture))) {
@@ -62,13 +62,15 @@ export default async function handler(req, res) {
     return send(res, 503, { error: 'API ya soka haijaunganishwa bado. Taarifa za DEMO zimeonyeshwa.' });
   }
 
-  const key = `${type}:${league || fixture}:${season || ''}`;
+  const key = `${type}:${league || fixture || 'all'}:${season || ''}`;
   const cached = cacheGet(key);
   if (cached) return send(res, 200, cached);
 
   try {
     let data;
-    if (type === 'analysis') {
+    if (type === 'live') {
+      data = await apiRequest({ path: 'fixtures', query: { live: 'all', timezone: 'Africa/Dar_es_Salaam' } });
+    } else if (type === 'analysis') {
       data = await apiRequest({ path: 'predictions', query: { fixture: String(fixture) } });
     } else if (type === 'standings') {
       data = await apiRequest({ path: 'standings', query: { league: String(league), season: String(season) } });

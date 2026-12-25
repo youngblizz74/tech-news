@@ -434,3 +434,42 @@ body { background: var(--paper); color: var(--ink); }
   .bottom-item.active svg { color: #0a211c; }
   .bottom-item.active::after { content: ""; }
 }
+
+/* Live centre, news and profile extensions */
+.live-section,.news-section,.profile-section { padding-top:64px; padding-bottom:60px; scroll-margin-top:90px; }
+.live-section { border-bottom:1px solid var(--line); }
+.live-status { margin:18px 0 13px; color:var(--muted); font-size:10px; }
+.live-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.live-card { padding:18px; border:1px solid #26373e; border-radius:4px; background:linear-gradient(145deg,#15232a,#101a20 72%); }
+.live-card-top,.live-card-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#9aabad; font-size:9px; }
+.live-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:12px; margin:20px 0 16px; }
+.live-team { display:flex; align-items:center; gap:9px; min-width:0; color:#e1eaeb; font-size:11px; }
+.live-team:last-child { justify-content:flex-end; text-align:right; }
+.live-team strong { overflow-wrap:anywhere; }
+.live-score { color:#f1f7f5; font-size:21px; font-weight:850; letter-spacing:1px; white-space:nowrap; }
+.live-card-foot { padding-top:11px; border-top:1px solid #29373c; color:#84969a; }
+.news-section { border-bottom:1px solid var(--line); }
+.news-empty { display:flex; align-items:center; gap:18px; margin-top:23px; padding:23px; border:1px solid #26373e; background:#101a20; }
+.news-mark,.profile-monogram { display:grid; place-items:center; flex:0 0 auto; width:54px; height:54px; border:1px solid #42e2c055; border-radius:50%; color:var(--lime); font-family:Georgia,serif; font-size:25px; font-style:italic; }
+.news-empty strong { color:#e5eeee; font-size:13px; }
+.news-empty p,.profile-copy p,.profile-footnote { margin:7px 0 0; color:#96a4a6; font-size:11px; line-height:1.8; }
+.profile-panel { display:flex; align-items:center; gap:22px; margin-top:23px; padding:27px; border:1px solid #29383d; background:linear-gradient(120deg,#15272b,#101a20); }
+.profile-copy { flex:1; }
+.profile-copy h2 { margin:8px 0; color:#ecf2f1; font-family:Georgia,serif; font-size:30px; font-weight:400; }
+.profile-copy h2 em { color:var(--lime); }
+.profile-footnote { margin-top:13px; }
+@media(max-width:680px) {
+ .live-section,.news-section,.profile-section { padding-top:46px; padding-bottom:42px; scroll-margin-top:72px; }
+ .live-grid { grid-template-columns:1fr; gap:9px; }
+ .live-card { padding:14px; }
+ .live-teams { gap:7px; margin:16px 0 13px; }
+ .live-team { gap:6px; font-size:9px; }
+ .live-team .team-logo { width:27px; height:27px; }
+ .live-score { font-size:18px; }
+ .news-empty { align-items:flex-start; padding:17px; gap:13px; }
+ .news-mark,.profile-monogram { width:43px; height:43px; font-size:21px; }
+ .profile-panel { align-items:flex-start; flex-wrap:wrap; padding:18px; gap:13px; }
+ .profile-copy { flex-basis:calc(100% - 58px); }
+ .profile-copy h2 { font-size:25px; }
+ .profile-panel .button { margin-left:56px; }
+}

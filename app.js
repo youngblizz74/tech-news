@@ -24,6 +24,8 @@ const DEMO_FIXTURES = [
 
 const $ = (selector) => document.querySelector(selector);
 const matchList = $('#match-list');
+const liveList = $('#live-list');
+const liveStatus = $('#live-status');
 const standingsBody = $('#standings-body');
 const leagueSelect = $('#league-select');
 const status = $('#data-status');
@@ -219,6 +221,35 @@ function normalizeFixtures(payload) {
   }));
 }
 
+
+function renderLiveFixtures(items) {
+  if (!liveList || !liveStatus) return;
+  if (!items.length) {
+    liveList.innerHTML = '<div class="empty-state">Hakuna mechi za moja kwa moja zilizoripotiwa kwa sasa.</div>';
+    liveStatus.textContent = 'Hakuna mechi LIVE zilizoripotiwa na chanzo.';
+    return;
+  }
+  liveStatus.textContent = `Mechi ${items.length} · imesasishwa ${new Intl.DateTimeFormat('sw-TZ', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dar_es_Salaam' }).format(new Date())} EAT`;
+  liveList.innerHTML = items.map((match) => {
+    const score = match.homeScore !== null && match.homeScore !== undefined ? `${match.homeScore ?? 0} : ${match.awayScore ?? 0}` : '— : —';
+    const minute = match.elapsed ? `${match.elapsed}′` : 'LIVE';
+    return `<article class="live-card"><div class="live-card-top"><span>${escapeHtml(match.league)}</span><span class="live-tag"><span></span>${escapeHtml(minute)}</span></div><div class="live-teams"><div class="live-team">${teamBadge(match.home, match.homeLogo, 'team-logo')}<strong>${escapeHtml(match.home)}</strong></div><span class="live-score">${escapeHtml(score)}</span><div class="live-team">${teamBadge(match.away, match.awayLogo, 'team-logo')}<strong>${escapeHtml(match.away)}</strong></div></div><div class="live-card-foot">Chanzo: API-FOOTBALL · EAT</div></article>`;
+  }).join('');
+  addLogoFallbacks(liveList, '.team-logo');
+}
+async function loadLiveFixtures() {
+  if (!liveList || !liveStatus) return;
+  liveStatus.textContent = 'Inatafuta taarifa za moja kwa moja...';
+  try {
+    const payload = await getApiData('live');
+    if (!Array.isArray(payload.response)) throw new Error('Jibu la chanzo halijakamilika.');
+    renderLiveFixtures(normalizeFixtures(payload));
+  } catch (error) {
+    liveList.innerHTML = `<div class="empty-state">${escapeHtml(error.message)} Mechi za LIVE hazitaonyeshwa bila chanzo kuthibitisha taarifa.</div>`;
+    liveStatus.textContent = 'Taarifa za LIVE hazipatikani kwa sasa.';
+  }
+}
+
 async function loadPage() {
   const sequence = ++loadSequence;
   const leagueId = leagueSelect.value;
@@ -343,7 +374,8 @@ function init() {
   syncLeagueChips();
   $('#header-date').textContent = dateLabel(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
   $('#year').textContent = new Date().getFullYear();
-  $('#refresh-button').addEventListener('click', loadPage);
+  $('#refresh-button').addEventListener('click', () => { loadPage(); loadLiveFixtures(); });
+  $('#live-refresh')?.addEventListener('click', loadLiveFixtures);
   leagueSelect.addEventListener('change', () => {
     syncLeagueChips();
     loadPage();
@@ -415,6 +447,11 @@ function init() {
     }
   });
   loadPage();
+  loadLiveFixtures();
+  const directRoutes = { '/': 'home', '/home': 'home', '/live': 'live', '/matches': 'matches', '/leagues': 'standings', '/analysis': 'matches', '/tips': 'matches', '/news': 'news', '/profile': 'profile' };
+  const routeTarget = directRoutes[location.pathname.replace(/\\/$/, '') || '/'];
+  if (routeTarget) window.setTimeout(() => document.getElementById(routeTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  window.setInterval(() => { if (!document.hidden) loadLiveFixtures(); }, 60 * 1000);
   window.setInterval(() => {
     if (!document.hidden) loadPage();
   }, 15 * 60 * 1000);

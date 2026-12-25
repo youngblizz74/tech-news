@@ -13,15 +13,15 @@
   <body>
     <a class="skip-link" href="#main-content">Ruka kwenda kwenye maudhui</a>
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="JOSETECH Sport Tips, mwanzo">
+      <a class="brand" href="/home" aria-label="JOSETECH Sport Tips, mwanzo">
         <span class="brand-symbol" aria-hidden="true"><span>J</span></span>
         <span class="brand-wordmark"><span class="brand-jose">JOSE</span><span class="brand-tech">TECH</span><small>SPORT TIPS</small></span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Menyu kuu">
         <a class="nav-link active" href="#home">Mwanzo</a>
-        <a class="nav-link" href="#matches">Ratiba</a>
-        <a class="nav-link" href="#standings">Misimamo</a>
-        <a class="nav-link" href="#about">Kuhusu</a>
+        <a class="nav-link" href="/live">Live</a><a class="nav-link" href="/matches">Ratiba</a>
+        <a class="nav-link" href="/leagues">Misimamo</a>
+        <a class="nav-link" href="/news">Habari</a><a class="nav-link" href="/profile">Wasifu</a>
       </nav>
       <div class="header-actions">
         <span class="header-date" id="header-date">Tarehe ya leo</span>
@@ -73,6 +73,14 @@
           <span class="welcome-line"><span class="welcome-mark">J</span> KARIBU <strong>JOSETECH SPORT TIPS</strong></span>
           <span class="hero-bottom-note">SOKA, KWA LUGHA YAKO <span aria-hidden="true">✳</span></span>
         </div>
+      </section>
+
+
+      <section class="live-section page-shell" id="live">
+        <div class="section-topline"><span class="section-number">LIVE</span><span class="section-eyebrow">UWANJA UNAENDELEA</span><span class="section-rule"></span><span class="timezone-label">Taarifa za moja kwa moja · EAT</span></div>
+        <div class="section-heading"><div><h2>Mechi <em>zinazoendelea.</em></h2><p class="section-subtitle">Alama na dakika hutegemea taarifa zilizorudishwa na chanzo.</p></div><button class="icon-button" id="live-refresh" type="button" aria-label="Sasisha mechi za moja kwa moja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4m-4 5a8 8 0 0 0 14.9 3M20 20v-4h-4"></path></svg></button></div>
+        <div class="live-status" id="live-status" role="status" aria-live="polite">Inatafuta mechi zinazoendelea...</div>
+        <div class="live-grid" id="live-list" aria-live="polite"><div class="loading-card"><span class="loader"></span> Inatafuta mechi za moja kwa moja...</div></div>
       </section>
 
       <section class="matches-section page-shell" id="matches">
@@ -141,6 +149,18 @@
       </section>
     </main>
 
+
+      <section class="news-section page-shell" id="news">
+        <div class="section-topline"><span class="section-number">04</span><span class="section-eyebrow">HABARI ZA SOKA</span><span class="section-rule"></span><span class="timezone-label">Chanzo kinachothibitishwa</span></div>
+        <div class="section-heading"><div><h2>Habari za <em>uwanjani.</em></h2><p class="section-subtitle">Taarifa zitaonekana hapa baada ya kuunganisha mtoa-habari anayeaminika.</p></div></div>
+        <div class="news-empty"><span class="news-mark">J.</span><div><strong>Habari bado hazijaunganishwa</strong><p>Hatutaonyesha vichwa vya habari vilivyobuniwa. Sehemu hii itajazwa tu chanzo halisi kitakapowekwa.</p></div></div>
+      </section>
+      <section class="profile-section page-shell" id="profile">
+        <div class="section-topline"><span class="section-number">05</span><span class="section-eyebrow">WASIFU & MIPANGILIO</span><span class="section-rule"></span><span class="timezone-label">JOSETECH SPORT TIPS</span></div>
+        <div class="profile-panel"><div class="profile-monogram">J.</div><div class="profile-copy"><span class="section-eyebrow">KARIBU KWENYE JUKWAA</span><h2>Soka, kwa <em>mtazamo.</em></h2><p>Chagua ligi unayopenda kwenye sehemu ya ratiba. Muda wote unaonyeshwa kwa saa za Tanzania (EAT).</p></div><a class="button button-lime" href="/matches">Chagua ligi <span aria-hidden="true">↗</span></a></div>
+        <p class="profile-footnote">Hakuna akaunti inayohitajika. Mapendeleo ya akaunti na kuhifadhi timu yataongezwa tu yakipata mfumo salama wa akaunti.</p>
+      </section>
+
     <footer class="site-footer">
       <div class="footer-inner page-shell">
         <a class="footer-brand" href="#home"><span>JOSE</span><strong>TECH</strong><small>SPORT TIPS</small></a>
@@ -153,7 +173,7 @@
       <a class="bottom-item active" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg><span>Mwanzo</span></a>
       <a class="bottom-item" href="#matches"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m12 7 3 2v4l-3 2-3-2V9zm-3 2-3-1m9 1 3-1M9 13l-2 3m8-3 2 3M12 15v5"></path></svg><span>Mechi</span></a>
       <a class="bottom-item" href="#standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"></path></svg><span>Ligi</span></a>
-      <a class="bottom-item" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5.2 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6L4 8.9l5.6-.7z"></path></svg><span>Tips</span></a>
+      <a class="bottom-item" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5.2 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6L4 8.9l5.6-.7z"></path></svg><span>Ligi</span></a>
     </nav>
 
     <dialog class="analysis-dialog" id="analysis-dialog" aria-labelledby="dialog-title">
