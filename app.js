@@ -370,6 +370,13 @@ function showToast(message) {
 }
 
 function init() {
+  if (location.hostname.endsWith('github.io')) {
+    const pageTargets = { '/home': 'home', '/live': 'live', '/matches': 'matches', '/leagues': 'standings', '/analysis': 'matches', '/tips': 'matches', '/news': 'news', '/profile': 'profile' };
+    document.querySelectorAll('a[href^="/"]').forEach((link) => {
+      const target = pageTargets[link.getAttribute('href')];
+      if (target) link.setAttribute('href', `#${target}`);
+    });
+  }
   if (LEAGUES[pageParams.get('league')]) leagueSelect.value = pageParams.get('league');
   syncLeagueChips();
   $('#header-date').textContent = dateLabel(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
