@@ -449,7 +449,8 @@ function init() {
   loadPage();
   loadLiveFixtures();
   const directRoutes = { '/': 'home', '/home': 'home', '/live': 'live', '/matches': 'matches', '/leagues': 'standings', '/analysis': 'matches', '/tips': 'matches', '/news': 'news', '/profile': 'profile' };
-  const routeTarget = directRoutes[location.pathname.replace(/\\/$/, '') || '/'];
+  const routePath = location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname;
+  const routeTarget = directRoutes[routePath || '/'];
   if (routeTarget) window.setTimeout(() => document.getElementById(routeTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   window.setInterval(() => { if (!document.hidden) loadLiveFixtures(); }, 60 * 1000);
   window.setInterval(() => {
