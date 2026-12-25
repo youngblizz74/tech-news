@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101a17">
+    <meta name="theme-color" content="#080f15">
     <meta name="description" content="JOSETECH SPORT TIPS: ratiba za soka, misimamo ya ligi na uchambuzi kwa Kiswahili.">
     <title>JOSETECH SPORT TIPS — Soka kwa mtazamo</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23101a17'/%3E%3Cpath d='M9 29 20 8l11 21h-7l-4-9-4 9z' fill='%23c9ef6b'/%3E%3C/svg%3E">
@@ -100,6 +100,14 @@
           </div>
           <div class="data-status" id="data-status" aria-live="polite"><span class="status-pip"></span><span>Inatafuta taarifa...</span></div>
         </div>
+        <div class="league-rail" role="group" aria-label="Chagua ligi">
+          <button class="league-chip active" type="button" data-league="567" aria-pressed="true"><span class="league-chip-mark tz-mark">TZ</span><span>Tanzania</span></button>
+          <button class="league-chip" type="button" data-league="39" aria-pressed="false"><span class="league-chip-mark">PL</span><span>England</span></button>
+          <button class="league-chip" type="button" data-league="140" aria-pressed="false"><span class="league-chip-mark">ES</span><span>Spain</span></button>
+          <button class="league-chip" type="button" data-league="135" aria-pressed="false"><span class="league-chip-mark">IT</span><span>Italia</span></button>
+          <button class="league-chip" type="button" data-league="78" aria-pressed="false"><span class="league-chip-mark">DE</span><span>Germany</span></button>
+          <button class="league-chip" type="button" data-league="61" aria-pressed="false"><span class="league-chip-mark">FR</span><span>France</span></button>
+        </div>
         <div class="match-grid" id="match-list" aria-live="polite">
           <div class="loading-card"><span class="loader"></span> Inapakia mechi...</div>
         </div>
@@ -140,6 +148,13 @@
         <a class="footer-link" href="#about">Taarifa kuhusu data na uchambuzi <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
+
+    <nav class="bottom-nav" aria-label="Menyu ya chini">
+      <a class="bottom-item active" href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg><span>Mwanzo</span></a>
+      <a class="bottom-item" href="#matches"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m12 7 3 2v4l-3 2-3-2V9zm-3 2-3-1m9 1 3-1M9 13l-2 3m8-3 2 3M12 15v5"></path></svg><span>Mechi</span></a>
+      <a class="bottom-item" href="#standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"></path></svg><span>Ligi</span></a>
+      <a class="bottom-item" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5.2 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6L4 8.9l5.6-.7z"></path></svg><span>Tips</span></a>
+    </nav>
 
     <dialog class="analysis-dialog" id="analysis-dialog" aria-labelledby="dialog-title">
       <div class="dialog-top"><span class="dialog-kicker">UCHAMBUZI WA MCHEZO</span><button class="icon-button dialog-close" id="dialog-close" type="button" aria-label="Funga uchambuzi">×</button></div>

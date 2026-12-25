@@ -113,14 +113,23 @@ function renderFixtures(data, isDemo) {
   matchList.innerHTML = visible.slice(0, 9).map(({ match, index }) => {
     const home = match.home || 'Timu ya nyumbani';
     const away = match.away || 'Timu ya ugenini';
+    const finished = ['FT', 'AET', 'PEN'].includes(match.status);
+    const hasScore = match.homeScore !== null && match.homeScore !== undefined;
+    const score = hasScore ? `${match.homeScore ?? 0} : ${match.awayScore ?? 0}` : 'VS';
+    const stateTag = match.isLive ? '<span class="live-tag"><span></span> LIVE</span>' : finished ? '<span class="fixture-tag">IMEISHA</span>' : isDemo ? '<span class="demo-tag">DEMO</span>' : '<span class="fixture-tag">RATIBA</span>';
+    const timeLabel = match.isLive
+      ? `${match.elapsed ? `${match.elapsed}′ · ` : ''}LIVE SASA`
+      : finished
+        ? 'IMEISHA'
+        : `${match.time || 'Muda haujathibitishwa'} EAT`;
     return `<article class="match-card" tabindex="0" role="button" data-match-index="${index}" aria-label="Fungua uchambuzi wa ${escapeHtml(home)} dhidi ya ${escapeHtml(away)}">
-      <div class="match-top"><span class="match-league">${escapeHtml(match.league || selectedLeague().label)}</span>${isDemo ? '<span class="demo-tag">DEMO</span>' : '<span class="match-footer-badge">● RATIBA</span>'}</div>
+      <div class="match-top"><span class="match-league">${escapeHtml(match.league || selectedLeague().label)}</span>${stateTag}</div>
       <div class="teams-row">
         <div class="team">${teamBadge(home, match.homeLogo, 'team-logo')}<span class="team-name">${escapeHtml(home)}</span></div>
-        <span class="versus">VS</span>
+        <span class="${hasScore ? 'match-score' : 'versus'}">${escapeHtml(score)}</span>
         <div class="team">${teamBadge(away, match.awayLogo, 'team-logo')}<span class="team-name">${escapeHtml(away)}</span></div>
       </div>
-      <div class="match-bottom"><span>${escapeHtml(dateLabel(match.date))}</span><span class="match-time">${escapeHtml(match.time || 'Muda haujathibitishwa')} EAT</span></div>
+      <div class="match-bottom"><span>${escapeHtml(dateLabel(match.date))}</span><span class="match-time${match.isLive ? ' is-live' : ''}">${escapeHtml(timeLabel)}</span></div>
     </article>`;
   }).join('');
   $('#match-count').textContent = `${visible.length} ${visible.length === 1 ? 'mechi imepatikana' : 'mechi zimepatikana'}`;
@@ -200,6 +209,11 @@ function normalizeFixtures(payload) {
     date: item.fixture?.date || new Date().toISOString(),
     time: new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dar_es_Salaam' }).format(new Date(item.fixture?.date)),
     fixture: item.fixture?.id,
+    status: item.fixture?.status?.short || 'NS',
+    elapsed: item.fixture?.status?.elapsed,
+    isLive: ['1H', 'HT', '2H', 'ET', 'P', 'BT', 'LIVE'].includes(item.fixture?.status?.short),
+    homeScore: item.goals?.home,
+    awayScore: item.goals?.away,
     homeId: item.teams?.home?.id,
     awayId: item.teams?.away?.id
   }));
@@ -326,10 +340,21 @@ function showToast(message) {
 
 function init() {
   if (LEAGUES[pageParams.get('league')]) leagueSelect.value = pageParams.get('league');
+  syncLeagueChips();
   $('#header-date').textContent = dateLabel(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
   $('#year').textContent = new Date().getFullYear();
   $('#refresh-button').addEventListener('click', loadPage);
-  leagueSelect.addEventListener('change', loadPage);
+  leagueSelect.addEventListener('change', () => {
+    syncLeagueChips();
+    loadPage();
+  });
+  document.querySelectorAll('.league-chip').forEach((button) => {
+    button.addEventListener('click', () => {
+      leagueSelect.value = button.dataset.league;
+      syncLeagueChips();
+      loadPage();
+    });
+  });
   document.querySelectorAll('.filter-tab').forEach((button) => {
     button.addEventListener('click', () => {
       matchFilter = button.dataset.filter;
@@ -368,6 +393,16 @@ function init() {
     nav.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
   }));
+  document.querySelectorAll('.bottom-item').forEach((link) => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('.bottom-item').forEach((item) => {
+        const active = item === link;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
+    });
+  });
   $('#matches').addEventListener('click', async (event) => {
     const link = event.target.closest('[data-share-match]');
     if (link) {
@@ -383,6 +418,14 @@ function init() {
   window.setInterval(() => {
     if (!document.hidden) loadPage();
   }, 15 * 60 * 1000);
+}
+
+function syncLeagueChips() {
+  document.querySelectorAll('.league-chip').forEach((button) => {
+    const active = button.dataset.league === leagueSelect.value;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
 }
 
 init();
