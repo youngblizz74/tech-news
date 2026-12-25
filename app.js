@@ -93,8 +93,30 @@ async function getApiData(type, params = {}) {
   return result;
 }
 
+function renderTopEvent(match, isDemo) {
+  const card = $('#top-event-card');
+  if (!card) return;
+  if (!match) {
+    card.innerHTML = '<div class="hero-match-meta"><span>TOP EVENTS</span><span class="hero-match-state">HAKUNA MECHI</span></div><div class="hero-match-body"><div class="hero-match-copy"><strong>Hakuna mechi zilizopangwa</strong><p>Jaribu tena baadaye au chagua ligi nyingine.</p></div></div><div class="hero-match-footer"><span>TAARIFA ZA CHANZO</span><span>EAT</span></div>';
+    return;
+  }
+  const hasScore = match.homeScore !== null && match.homeScore !== undefined;
+  const score = hasScore ? `${match.homeScore ?? 0} : ${match.awayScore ?? 0}` : 'VS';
+  const state = match.isLive ? (match.elapsed ? `LIVE · ${match.elapsed}′` : 'LIVE') : isDemo ? 'DEMO' : 'RATIBA';
+  const time = match.isLive ? 'INAENDELEA SASA' : `${dateLabel(match.date)} · ${match.time || 'Muda haujathibitishwa'} EAT`;
+  card.innerHTML = `<div class="hero-match-meta"><span>${escapeHtml(match.league || 'FOOTBALL')}</span><span class="hero-match-state ${match.isLive ? 'is-live' : ''}">${escapeHtml(state)}</span></div>
+    <div class="hero-match-teams">
+      <div class="hero-match-team">${teamBadge(match.home, match.homeLogo, 'hero-team-logo')}<strong>${escapeHtml(match.home)}</strong></div>
+      <div class="hero-match-score">${escapeHtml(score)}</div>
+      <div class="hero-match-team">${teamBadge(match.away, match.awayLogo, 'hero-team-logo')}<strong>${escapeHtml(match.away)}</strong></div>
+    </div>
+    <div class="hero-match-footer"><span>${escapeHtml(time)}</span><a href="/matches">MATCH CENTRE <span aria-hidden="true">↗</span></a></div>`;
+  addLogoFallbacks(card, '.hero-team-logo');
+}
+
 function renderFixtures(data, isDemo) {
   fixtures = data;
+  renderTopEvent(data[0] || null, isDemo);
   const today = dateKeyInTanzania(new Date());
   const visible = data.map((match, index) => ({ match, index })).filter(({ match }) => {
     const matchDate = dateKeyInTanzania(match.date);

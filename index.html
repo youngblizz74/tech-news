@@ -31,50 +31,40 @@
     </header>
 
     <main id="main-content">
-      <section class="hero page-shell" id="home">
-        <div class="hero-copy">
-          <div class="hero-kicker"><span class="kicker-rule"></span> JOSETECH SPORT TIPS <span class="kicker-divider">/</span> TANZANIA</div>
-          <h1>Soka ni zaidi<br>ya <span>matokeo.</span></h1>
-          <p class="hero-description">Ratiba. Msimamo. Muktadha. Pata picha kamili ya mchezo kwa lugha yako.</p>
-          <div class="hero-actions">
-            <a class="button button-lime" href="/matches">Angalia ratiba <span aria-hidden="true">↗</span></a>
-            <a class="hero-link" href="/leagues">Misimamo ya ligi <span aria-hidden="true">↓</span></a>
+      <section class="home-screen page-shell" id="home" aria-labelledby="home-title">
+        <div class="home-topline">
+          <div class="home-greeting">
+            <span class="home-avatar" aria-hidden="true">J</span>
+            <span><small>JOSETECH SPORT TIPS</small><strong>Karibu tena</strong></span>
           </div>
-          <div class="hero-assurance"><span class="assurance-icon" aria-hidden="true">✓</span> Data ina chanzo; makadirio si uhakikisho wa matokeo.</div>
+          <a class="home-bell" href="/live" aria-label="Angalia taarifa za mechi za moja kwa moja">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
+            <span class="home-bell-dot" aria-hidden="true"></span>
+          </a>
         </div>
-        <div class="hero-visual" aria-label="Mchoro wa uwanja wa mpira">
-          <div class="visual-caption"><span>UWANJA WA MCHEZO</span><span>01 — 06</span></div>
-          <svg class="pitch-art" viewBox="0 0 520 360" role="img" aria-labelledby="pitch-title">
-            <title id="pitch-title">Mchoro wa uwanja wa soka</title>
-            <defs>
-              <pattern id="pitch-lines" width="12" height="12" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="0" x2="0" y2="12" stroke="#d7f0a2" stroke-opacity=".065" stroke-width="2"></line>
-              </pattern>
-              <radialGradient id="pitch-light" cx="52%" cy="47%" r="58%">
-                <stop offset="0" stop-color="#9fc765" stop-opacity=".42"></stop>
-                <stop offset="1" stop-color="#9fc765" stop-opacity="0"></stop>
-              </radialGradient>
-            </defs>
-            <rect x="0" y="0" width="520" height="360" fill="url(#pitch-light)"></rect>
-            <rect x="28" y="34" width="464" height="292" rx="4" fill="url(#pitch-lines)" stroke="#d7f0a2" stroke-opacity=".36"></rect>
-            <line x1="260" y1="34" x2="260" y2="326" stroke="#d7f0a2" stroke-opacity=".36"></line>
-            <circle cx="260" cy="180" r="63" fill="none" stroke="#d7f0a2" stroke-opacity=".36"></circle>
-            <circle cx="260" cy="180" r="3" fill="#d7f0a2" fill-opacity=".72"></circle>
-            <path d="M28 119h56v122H28m464-122h-56v122h56" fill="none" stroke="#d7f0a2" stroke-opacity=".36"></path>
-            <path d="M28 151h23v58H28m464-58h-23v58h23" fill="none" stroke="#d7f0a2" stroke-opacity=".36"></path>
-            <circle cx="103" cy="180" r="3" fill="#d7f0a2" fill-opacity=".72"></circle>
-            <circle cx="417" cy="180" r="3" fill="#d7f0a2" fill-opacity=".72"></circle>
-          </svg>
-          <div class="visual-index"><span class="index-number">J.</span><span>MPIRA NI<br>ZAIDI YA DAKIKA 90</span></div>
-          <div class="visual-note"><span class="note-dash"></span> Tanzania kwanza.<br>Ulimwengu mzima pia.</div>
-          <div class="visual-ring" aria-hidden="true"></div>
-        </div>
-        <div class="hero-bottom">
-          <span class="welcome-line"><span class="welcome-mark">J</span> KARIBU <strong>JOSETECH SPORT TIPS</strong></span>
-          <span class="hero-bottom-note">SOKA, KWA LUGHA YAKO <span aria-hidden="true">✳</span></span>
-        </div>
-      </section>
 
+        <div class="home-heading">
+          <span class="home-eyebrow">MPIRA WA MIGUU · TANZANIA NA DUNIA</span>
+          <h1 id="home-title">Choose your<br><em>Favorite game.</em></h1>
+          <p>Ratiba, matokeo na uchambuzi wa soka — sehemu moja.</p>
+        </div>
+
+        <div class="sport-chip-row" aria-label="Sehemu za soka">
+          <a class="sport-chip active" href="#matches"><span class="sport-chip-icon">⚽</span> Football</a>
+          <a class="sport-chip" href="#live"><span class="sport-live-dot"></span> Live scores</a>
+          <a class="sport-chip" href="#standings"><span class="sport-chip-icon">◎</span> Leagues</a>
+        </div>
+
+        <div class="home-section-label">
+          <div><span class="home-eyebrow">TOP EVENTS</span><h2>Mechi kuu</h2></div>
+          <a href="/matches">Angalia zote <span aria-hidden="true">↗</span></a>
+        </div>
+        <article class="hero-match-card" id="top-event-card" aria-live="polite">
+          <div class="hero-match-meta"><span>RATIBA YA MICHEZO</span><span class="hero-match-state">INAPAKIA</span></div>
+          <div class="hero-match-body"><div class="hero-match-copy"><strong>Mechi kuu zitaonekana hapa</strong><p>Taarifa halisi kutoka chanzo cha soka.</p></div><span class="hero-match-arrow" aria-hidden="true">↗</span></div>
+          <div class="hero-match-footer"><span>API-FOOTBALL</span><span>SAAT ZA TANZANIA · EAT</span></div>
+        </article>
+      </section>
 
       <section class="live-section page-shell" id="live">
         <div class="section-topline"><span class="section-number">LIVE</span><span class="section-eyebrow">UWANJA UNAENDELEA</span><span class="section-rule"></span><span class="timezone-label">Taarifa za moja kwa moja · EAT</span></div>
