@@ -32,6 +32,7 @@ let fixtures = [];
 let demoMode = false;
 let initialDeepLinkHandled = false;
 let loadSequence = 0;
+let matchFilter = 'all';
 let toastTimer;
 
 function currentSeason() {
@@ -39,10 +40,15 @@ function currentSeason() {
   return now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
 }
 
+function renderForm(value) {
+  const form = String(value || '').toUpperCase().replace(/[^WDL]/g, '').slice(-5);
+  if (!form) return '<span class="form-na">—</span>';
+  return `<span class="form-strip" aria-label="Fomu ya hivi karibuni: ${form.split('').join(', ')}">${form.split('').map((result) => `<span class="form-dot form-${result.toLowerCase()}" aria-hidden="true">${result}</span>`).join('')}</span>`;
+}
+
 function nextMatchDate(days) {
-  const date = new Date();
-  date.setDate(date.getDate() + days);
-  return date.toISOString().slice(0, 10);
+  const [year, month, day] = dateKeyInTanzania(new Date()).split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
 }
 
 function dateLabel(date, options = { weekday: 'short', day: 'numeric', month: 'short' }) {
@@ -87,12 +93,24 @@ async function getApiData(type, params = {}) {
 
 function renderFixtures(data, isDemo) {
   fixtures = data;
-  if (!data.length) {
-    matchList.innerHTML = '<div class="empty-state">Hakuna mechi zilizopangwa kwenye ligi hii kwa sasa. Jaribu ligi nyingine au rudi baadaye.</div>';
-    $('#match-count').textContent = 'Hakuna mechi katika kipindi hiki';
+  const today = dateKeyInTanzania(new Date());
+  const visible = data.map((match, index) => ({ match, index })).filter(({ match }) => {
+    const matchDate = dateKeyInTanzania(match.date);
+    if (matchFilter === 'today') return matchDate === today;
+    if (matchFilter === 'upcoming') return matchDate > today;
+    return true;
+  });
+  if (!visible.length) {
+    const emptyMessage = matchFilter === 'today'
+      ? 'Hakuna mechi za leo zilizopangwa kwenye ligi hii.'
+      : matchFilter === 'upcoming'
+        ? 'Hakuna mechi zijazo zilizopangwa kwenye kipindi hiki.'
+        : 'Hakuna mechi zilizopangwa kwenye ligi hii kwa sasa. Jaribu ligi nyingine au rudi baadaye.';
+    matchList.innerHTML = `<div class="empty-state">${emptyMessage}</div>`;
+    $('#match-count').textContent = 'Hakuna mechi katika kichujio hiki';
     return;
   }
-  matchList.innerHTML = data.slice(0, 9).map((match, index) => {
+  matchList.innerHTML = visible.slice(0, 9).map(({ match, index }) => {
     const home = match.home || 'Timu ya nyumbani';
     const away = match.away || 'Timu ya ugenini';
     return `<article class="match-card" tabindex="0" role="button" data-match-index="${index}" aria-label="Fungua uchambuzi wa ${escapeHtml(home)} dhidi ya ${escapeHtml(away)}">
@@ -105,7 +123,7 @@ function renderFixtures(data, isDemo) {
       <div class="match-bottom"><span>${escapeHtml(dateLabel(match.date))}</span><span class="match-time">${escapeHtml(match.time || 'Muda haujathibitishwa')} EAT</span></div>
     </article>`;
   }).join('');
-  $('#match-count').textContent = `${data.length} ${data.length === 1 ? 'mechi imepatikana' : 'mechi zimepatikana'}`;
+  $('#match-count').textContent = `${visible.length} ${visible.length === 1 ? 'mechi imepatikana' : 'mechi zimepatikana'}`;
   matchList.querySelectorAll('.match-card').forEach((card) => {
     const open = () => openAnalysis(Number(card.dataset.matchIndex));
     card.addEventListener('click', open);
@@ -123,6 +141,17 @@ function initials(name) {
   return name.split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
 }
 
+function dateKeyInTanzania(date) {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Africa/Dar_es_Salaam',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date(date));
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 function addLogoFallbacks(container, selector) {
   container.querySelectorAll(`${selector} img`).forEach((image) => {
     image.addEventListener('error', () => {
@@ -135,12 +164,12 @@ function renderStandings(rows, league, isDemo) {
   $('#table-league-name').textContent = league.label;
   $('#table-updated').textContent = isDemo ? 'Mfano wa DEMO' : `Imesasishwa ${new Intl.DateTimeFormat('sw-TZ', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dar_es_Salaam' }).format(new Date())}`;
   if (!rows.length) {
-    standingsBody.innerHTML = '<tr><td class="table-message" colspan="8">Msimamo haupatikani kwa ligi hii au msimu huu.</td></tr>';
+    standingsBody.innerHTML = '<tr><td class="table-message" colspan="9">Msimamo haupatikani kwa ligi hii au msimu huu.</td></tr>';
     return;
   }
   standingsBody.innerHTML = rows.slice(0, 20).map((team, index) => `<tr class="${index === 0 ? 'top-team' : ''}">
     <td>${index + 1}</td><td><span class="team-cell">${teamBadge(team.name, team.logo, 'table-crest')}${escapeHtml(team.name)}</span></td>
-    <td>${team.played}</td><td>${team.wins}</td><td>${team.draws}</td><td>${team.losses}</td><td>${team.goalDiff > 0 ? '+' : ''}${team.goalDiff}</td><td>${team.points}</td>
+    <td>${team.played}</td><td>${team.wins}</td><td>${team.draws}</td><td>${team.losses}</td><td>${team.goalDiff > 0 ? '+' : ''}${team.goalDiff}</td><td>${team.points}</td><td>${renderForm(team.form)}</td>
   </tr>`).join('');
   addLogoFallbacks(standingsBody, '.table-crest');
   $('#table-note').textContent = `${isDemo ? 'DEMO — ' : ''}MP: mechi · W: ushindi · D: sare · L: kipigo · GD: tofauti ya mabao · PTS: pointi`;
@@ -151,6 +180,7 @@ function normalizeStandings(payload) {
   return groups.map((row) => ({
     name: row.team?.name || 'Timu',
     logo: row.team?.logo,
+    form: row.form || '',
     played: row.all?.played ?? 0,
     wins: row.all?.win ?? 0,
     draws: row.all?.draw ?? 0,
@@ -182,7 +212,7 @@ async function loadPage() {
   $('#table-league-name').textContent = league.label;
   setStatus('Inatafuta mechi na misimamo...', 'live');
   matchList.innerHTML = '<div class="loading-card"><span class="loader"></span> Inapakia mechi...</div>';
-  standingsBody.innerHTML = '<tr><td class="table-message" colspan="8"><span class="loader"></span> Inapakia msimamo...</td></tr>';
+  standingsBody.innerHTML = '<tr><td class="table-message" colspan="9"><span class="loader"></span> Inapakia msimamo...</td></tr>';
   try {
     const [fixtureData, standingsData] = await Promise.all([
       getApiData('fixtures', { league: leagueId, season: league.season }),
@@ -296,10 +326,21 @@ function showToast(message) {
 
 function init() {
   if (LEAGUES[pageParams.get('league')]) leagueSelect.value = pageParams.get('league');
-  $('#today-date').textContent = dateLabel(new Date(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#header-date').textContent = dateLabel(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
   $('#year').textContent = new Date().getFullYear();
   $('#refresh-button').addEventListener('click', loadPage);
   leagueSelect.addEventListener('change', loadPage);
+  document.querySelectorAll('.filter-tab').forEach((button) => {
+    button.addEventListener('click', () => {
+      matchFilter = button.dataset.filter;
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        const active = tab === button;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+      renderFixtures(fixtures, demoMode);
+    });
+  });
   $('#dialog-close').addEventListener('click', () => $('#analysis-dialog').close());
   $('#analysis-dialog').addEventListener('click', async (event) => {
     if (event.target === event.currentTarget) event.currentTarget.close();

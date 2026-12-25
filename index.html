@@ -3,60 +3,82 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101812">
-    <meta name="description" content="Mechi, misimamo ya ligi na uchambuzi wa soka kutoka JOSETECH SPORT TIPS.">
-    <title>JOSETECH SPORT TIPS — Soka kwa ufupi</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23101812'/%3E%3Cpath d='M9 29 20 8l11 21h-7l-4-9-4 9z' fill='%23c9f36a'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#101a17">
+    <meta name="description" content="JOSETECH SPORT TIPS: ratiba za soka, misimamo ya ligi na uchambuzi kwa Kiswahili.">
+    <title>JOSETECH SPORT TIPS — Soka kwa mtazamo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23101a17'/%3E%3Cpath d='M9 29 20 8l11 21h-7l-4-9-4 9z' fill='%23c9ef6b'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Ruka kwenda kwenye maudhui</a>
     <header class="site-header">
       <a class="brand" href="#home" aria-label="JOSETECH Sport Tips, mwanzo">
-        <span class="brand-mark" aria-hidden="true">J</span>
-        <span class="brand-name"><span>JOSE</span><strong>TECH</strong><small>SPORT TIPS</small></span>
+        <span class="brand-symbol" aria-hidden="true"><span>J</span></span>
+        <span class="brand-wordmark"><span class="brand-jose">JOSE</span><span class="brand-tech">TECH</span><small>SPORT TIPS</small></span>
       </a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Fungua menyu">
-        <span></span><span></span>
-      </button>
       <nav class="main-nav" id="main-nav" aria-label="Menyu kuu">
         <a class="nav-link active" href="#home">Mwanzo</a>
-        <a class="nav-link" href="#matches">Mechi</a>
+        <a class="nav-link" href="#matches">Ratiba</a>
         <a class="nav-link" href="#standings">Misimamo</a>
         <a class="nav-link" href="#about">Kuhusu</a>
       </nav>
-      <a class="header-cta" href="#matches"><span class="live-dot"></span> Angalia mechi</a>
+      <div class="header-actions">
+        <span class="header-date" id="header-date">Tarehe ya leo</span>
+        <a class="header-cta" href="#matches"><span class="cta-pip" aria-hidden="true"></span> Angalia mechi <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Fungua menyu"><span></span><span></span></button>
+      </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero page-shell" id="home">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> SOKA KWA UHAKIKA WA TAARIFA</div>
-          <h1>Habari za soka.<br><span>Kwa mtazamo mpya.</span></h1>
-          <p class="hero-intro">Mechi za leo, misimamo ya ligi na uchambuzi — sehemu moja, kwa Kiswahili.</p>
+          <div class="hero-kicker"><span class="kicker-rule"></span> JOSETECH SPORT TIPS <span class="kicker-divider">/</span> TANZANIA</div>
+          <h1>Soka ni zaidi<br>ya <span>matokeo.</span></h1>
+          <p class="hero-description">Ratiba. Msimamo. Muktadha. Pata picha kamili ya mchezo kwa lugha yako.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#matches">Gundua mechi <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#standings">Misimamo ya ligi <span aria-hidden="true">↓</span></a>
+            <a class="button button-lime" href="#matches">Angalia ratiba <span aria-hidden="true">↗</span></a>
+            <a class="hero-link" href="#standings">Misimamo ya ligi <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-footnote"><span class="shield-icon" aria-hidden="true">✓</span> Taarifa huonyeshwa wazi kulingana na data inayopatikana.</div>
+          <div class="hero-assurance"><span class="assurance-icon" aria-hidden="true">✓</span> Data ina chanzo; makadirio si uhakikisho wa matokeo.</div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-glow"></div>
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="hero-ball">⚽</div>
-          <div class="floating-card card-fixture"><span class="mini-label">MECHI IJAYO</span><strong>⚽ &nbsp;TAN <i>vs</i> ENG</strong><small>Ratiba ya ligi</small></div>
-          <div class="floating-card card-stat"><span class="stat-check">↗</span><div><strong>Kwa ufupi.</strong><small>Uchambuzi unaoeleweka</small></div></div>
-          <span class="art-star star-one">✳</span><span class="art-star star-two">✳</span>
+        <div class="hero-visual" aria-label="Mchoro wa uwanja wa mpira">
+          <div class="visual-caption"><span>UWANJA WA MCHEZO</span><span>01 — 06</span></div>
+          <svg class="pitch-art" viewBox="0 0 520 360" role="img" aria-labelledby="pitch-title">
+            <title id="pitch-title">Mchoro wa uwanja wa soka</title>
+            <defs>
+              <pattern id="pitch-lines" width="12" height="12" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#d7f0a2" stroke-opacity=".065" stroke-width="2"></line>
+              </pattern>
+              <radialGradient id="pitch-light" cx="52%" cy="47%" r="58%">
+                <stop offset="0" stop-color="#9fc765" stop-opacity=".42"></stop>
+                <stop offset="1" stop-color="#9fc765" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <rect x="0" y="0" width="520" height="360" fill="url(#pitch-light)"></rect>
+            <rect x="28" y="34" width="464" height="292" rx="4" fill="url(#pitch-lines)" stroke="#d7f0a2" stroke-opacity=".36"></rect>
+            <line x1="260" y1="34" x2="260" y2="326" stroke="#d7f0a2" stroke-opacity=".36"></line>
+            <circle cx="260" cy="180" r="63" fill="none" stroke="#d7f0a2" stroke-opacity=".36"></circle>
+            <circle cx="260" cy="180" r="3" fill="#d7f0a2" fill-opacity=".72"></circle>
+            <path d="M28 119h56v122H28m464-122h-56v122h56" fill="none" stroke="#d7f0a2" stroke-opacity=".36"></path>
+            <path d="M28 151h23v58H28m464-58h-23v58h23" fill="none" stroke="#d7f0a2" stroke-opacity=".36"></path>
+            <circle cx="103" cy="180" r="3" fill="#d7f0a2" fill-opacity=".72"></circle>
+            <circle cx="417" cy="180" r="3" fill="#d7f0a2" fill-opacity=".72"></circle>
+          </svg>
+          <div class="visual-index"><span class="index-number">J.</span><span>MPIRA NI<br>ZAIDI YA DAKIKA 90</span></div>
+          <div class="visual-note"><span class="note-dash"></span> Tanzania kwanza.<br>Ulimwengu mzima pia.</div>
+          <div class="visual-ring" aria-hidden="true"></div>
         </div>
         <div class="hero-bottom">
-          <div class="welcome-label"><span class="welcome-icon">J</span><span>WELCOME TO <strong>JOSETECH SPORT TIPS</strong></span></div>
-          <div class="date-label"><span class="calendar-icon" aria-hidden="true">▦</span><span id="today-date">Tarehe ya leo</span></div>
+          <span class="welcome-line"><span class="welcome-mark">J</span> KARIBU <strong>JOSETECH SPORT TIPS</strong></span>
+          <span class="hero-bottom-note">SOKA, KWA LUGHA YAKO <span aria-hidden="true">✳</span></span>
         </div>
       </section>
 
-      <section class="content-section page-shell" id="matches">
+      <section class="matches-section page-shell" id="matches">
+        <div class="section-topline"><span class="section-number">01</span><span class="section-eyebrow">RATIBA YA MICHEZO</span><span class="section-rule"></span><span class="timezone-label">Saa za Tanzania · EAT</span></div>
         <div class="section-heading">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span> RATIBA & UCHAMBUZI</div><h2>Mechi zinazo<span>fuata.</span></h2></div>
+          <div><h2>Mechi <em>zinazofuata.</em></h2><p class="section-subtitle">Chagua ligi, kisha fungua mchezo kupata uchambuzi.</p></div>
           <div class="section-controls">
             <label class="sr-only" for="league-select">Chagua ligi</label>
             <select id="league-select" class="league-select">
@@ -67,49 +89,60 @@
               <option value="78">Germany · Bundesliga</option>
               <option value="61">France · Ligue 1</option>
             </select>
-            <button class="icon-button" id="refresh-button" type="button" aria-label="Sasisha taarifa" title="Sasisha taarifa">↻</button>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="Sasisha taarifa" title="Sasisha taarifa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4m-4 5a8 8 0 0 0 14.9 3M20 20v-4h-4"></path></svg></button>
           </div>
         </div>
-        <div class="status-row"><div id="data-status" class="data-status"><span class="status-dot"></span><span>Inatafuta taarifa...</span></div><span class="timezone-label">Saa za Tanzania · EAT</span></div>
+        <div class="match-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Chuja mechi">
+            <button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">Zote</button>
+            <button class="filter-tab" type="button" data-filter="today" aria-pressed="false">Leo</button>
+            <button class="filter-tab" type="button" data-filter="upcoming" aria-pressed="false">Zijazo</button>
+          </div>
+          <div class="data-status" id="data-status" aria-live="polite"><span class="status-pip"></span><span>Inatafuta taarifa...</span></div>
+        </div>
         <div class="match-grid" id="match-list" aria-live="polite">
           <div class="loading-card"><span class="loader"></span> Inapakia mechi...</div>
         </div>
-        <div class="matches-footer"><span id="match-count">Mechi zitaonekana hapa</span><a class="text-link" href="#standings">Tazama msimamo wa ligi <span aria-hidden="true">→</span></a></div>
+        <div class="matches-footer"><span id="match-count">Mechi zitaonekana hapa</span><a class="inline-link" href="#standings">Fungua msimamo wa ligi <span aria-hidden="true">→</span></a></div>
       </section>
 
       <section class="standings-section" id="standings">
         <div class="page-shell">
+          <div class="section-topline"><span class="section-number">02</span><span class="section-eyebrow">MISIMAMO YA LIGI</span><span class="section-rule"></span><span class="table-source">CHANZO CHA DATA · API-FOOTBALL</span></div>
           <div class="section-heading standings-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> MISIMAMO YA LIGI</div><h2>Nani yuko <span>kileleni?</span></h2></div>
-            <div class="standings-meta"><span class="table-badge">●</span><span id="table-league-name">Tanzania · NBC Premier League</span><span class="updated-label" id="table-updated">Inatafuta...</span></div>
+            <div><h2>Mbio za <em>kileleni.</em></h2><p class="section-subtitle">Tanzania mbele; ligi za dunia karibu.</p></div>
+            <div class="standings-meta"><span class="table-badge" aria-hidden="true">●</span><span id="table-league-name">Tanzania · NBC Premier League</span><span class="updated-label" id="table-updated">Inatafuta...</span></div>
           </div>
           <div class="table-wrap">
             <table class="standings-table">
-              <thead><tr><th scope="col">#</th><th scope="col">TIMU</th><th scope="col">MP</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GD</th><th scope="col">PTS</th></tr></thead>
-              <tbody id="standings-body"><tr><td class="table-message" colspan="8"><span class="loader"></span> Inapakia msimamo...</td></tr></tbody>
+              <thead><tr><th scope="col">NAFASI</th><th scope="col">TIMU</th><th scope="col">MP</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GD</th><th scope="col">PTS</th><th scope="col">FORMA</th></tr></thead>
+              <tbody id="standings-body"><tr><td class="table-message" colspan="9"><span class="loader"></span> Inapakia msimamo...</td></tr></tbody>
             </table>
           </div>
-          <p class="table-note" id="table-note">MP: mechi · W: ushindi · D: sare · L: kipigo · GD: tofauti ya mabao · PTS: pointi</p>
+          <div class="table-footer"><p class="table-note" id="table-note">MP: mechi · W: ushindi · D: sare · L: kipigo · GD: tofauti ya mabao · PTS: pointi</p><span class="table-disclaimer">Taarifa hubadilika kulingana na chanzo.</span></div>
         </div>
       </section>
 
-      <section class="about-section page-shell" id="about">
-        <div class="about-card">
-          <div class="about-icon" aria-hidden="true">✦</div>
-          <div><div class="eyebrow"><span class="eyebrow-line"></span> KARIBU JOSETECH</div><h2>Soka, <span>bila kuzunguka.</span></h2><p>Ratiba na misimamo huonyeshwa kutoka kwenye chanzo cha data kilichounganishwa. Uchambuzi ni makadirio ya taarifa tu — si uhakikisho wa matokeo.</p></div>
-          <a class="button button-dark" href="#home">Rudi juu <span aria-hidden="true">↑</span></a>
+      <section class="principles page-shell" id="about">
+        <div class="principles-heading"><span class="section-number">03</span><div><span class="section-eyebrow">KWA NINI JOSETECH</span><h2>Habari sahihi.<br><em>Mtazamo ulio wazi.</em></h2></div></div>
+        <div class="principles-grid">
+          <article class="principle"><span class="principle-no">01 /</span><h3>Tanzania kwanza</h3><p>Ligi ya nyumbani ina nafasi yake ya mbele, pamoja na ligi kubwa za kimataifa.</p></article>
+          <article class="principle"><span class="principle-no">02 /</span><h3>Data yenye chanzo</h3><p>Ratiba na misimamo huonyeshwa kulingana na taarifa zinazopatikana kutoka API.</p></article>
+          <article class="principle"><span class="principle-no">03 /</span><h3>Uchambuzi, si ahadi</h3><p>Asilimia ni makadirio ya data. Hakuna matokeo yanayoweza kuhakikishwa.</p></article>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer page-shell">
-      <a class="footer-brand" href="#home"><span>JOSE</span><strong>TECH</strong></a>
-      <span>© <span id="year"></span> JOSETECH SPORT TIPS</span>
-      <a href="#about">Taarifa kuhusu data na uchambuzi</a>
+    <footer class="site-footer">
+      <div class="footer-inner page-shell">
+        <a class="footer-brand" href="#home"><span>JOSE</span><strong>TECH</strong><small>SPORT TIPS</small></a>
+        <span class="footer-copy">© <span id="year"></span> JOSETECH SPORT TIPS</span>
+        <a class="footer-link" href="#about">Taarifa kuhusu data na uchambuzi <span aria-hidden="true">↗</span></a>
+      </div>
     </footer>
 
     <dialog class="analysis-dialog" id="analysis-dialog" aria-labelledby="dialog-title">
-      <div class="dialog-top"><span class="dialog-kicker">UCHAMBUZI WA MECHI</span><button class="icon-button dialog-close" id="dialog-close" type="button" aria-label="Funga uchambuzi">×</button></div>
+      <div class="dialog-top"><span class="dialog-kicker">UCHAMBUZI WA MCHEZO</span><button class="icon-button dialog-close" id="dialog-close" type="button" aria-label="Funga uchambuzi">×</button></div>
       <div id="analysis-content"></div>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
