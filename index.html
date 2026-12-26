@@ -623,7 +623,13 @@ nav#nav button[data-page=matches]{padding-top:0}
 #mystats .collection-card small{display:flex;align-items:center;justify-content:space-between;gap:6px}
 \n/* followed team cards and team-specific in-app updates */\n.followed-team{display:flex;flex-wrap:wrap;gap:8px}.followed-team .followed-name{flex:1;min-width:90px}.team-action{min-height:40px;padding:0 12px;border-radius:12px;font-size:12px;font-weight:600}.team-action.primary{background:var(--accent);color:#101112}.team-action.danger{border:1px solid #ff7a1a;color:#ff9b66}\n
 /* JOSETECH TIPS cinematic startup */
-#joseSplash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#030405;color:#f5f3ee;opacity:1;visibility:visible;isolation:isolate}
+#joseSplash{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:100svh;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#030405;color:#f5f3ee;opacity:1;visibility:visible;isolation:isolate;contain:layout paint size;overscroll-behavior:none}
+#joseSplash .splash-stage{width:min(88vw,520px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px);padding:12px 0;transform:none}
+#joseSplash .splash-emblem{width:clamp(88px,min(27vw,22dvh),168px)}
+#joseSplash .splash-wordmark{margin-top:clamp(12px,3vh,25px);font-size:clamp(20px,6.5vw,43px);letter-spacing:clamp(1px,.8vw,6px)}
+#joseSplash .splash-tagline{font-size:clamp(7px,2vw,11px);letter-spacing:clamp(1px,.65vw,4px)}
+#joseSplash .splash-rule{margin-top:clamp(8px,2vh,15px)}
+@media(max-height:520px){#joseSplash .splash-stage{gap:0}#joseSplash .splash-emblem{width:clamp(64px,18vh,96px)}#joseSplash .splash-wordmark{margin-top:8px;font-size:clamp(18px,5vw,28px)}#joseSplash .splash-tagline{margin-top:6px}#joseSplash .splash-rule{margin-top:7px}}
 #joseSplash::before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 43%,#26303b55 0,transparent 35%),radial-gradient(ellipse at 50% 100%,#8b6b3520,transparent 48%);animation:splashAtmosphere 4.8s ease both;pointer-events:none}
 #joseSplash::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff08 49%,transparent 62%);transform:translateX(-100%);animation:splashBackdropSweep 3.6s 1.05s ease-in-out both;pointer-events:none}
 #joseSplash .splash-stage{position:relative;z-index:1;width:min(88vw,520px);display:flex;flex-direction:column;align-items:center;text-align:center;transform:translateY(3vh)}
@@ -677,7 +683,7 @@ body.splash-active{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.shimmer-card::after{animation:none;opacity:.35}}
 </style>
 </head>
-<body>
+<body class="splash-active">
 <div id="joseSplash" role="status" aria-label="JOSETECH TIPS">
  <div class="splash-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="splash-stage">
@@ -702,6 +708,18 @@ body.splash-active{overflow:hidden}
   <div class="splash-rule"></div>
  </div>
 </div>
+<script>
+(()=> {
+ const splash=document.getElementById('joseSplash');if(!splash)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const started=performance.now(),minimum=reduced?250:3500,maximum=6500;
+ let appReady=false,finished=false;
+ const removeSplash=()=>{if(finished)return;finished=true;splash.classList.add('is-leaving');window.setTimeout(()=>{splash.remove();document.body.classList.remove('splash-active')},500)};
+ const checkReady=()=>{if(finished||!appReady)return;const remaining=minimum-(performance.now()-started);if(remaining<=0)removeSplash();else window.setTimeout(checkReady,remaining)};
+ window.__joseSplashReady=()=>{appReady=true;checkReady()};
+ window.setTimeout(removeSplash,maximum);
+})();
+</script>
 
 <button class="ms" id="menu" aria-label="Fungua menyu" aria-expanded="false">menu</button>
 <div id="shade" hidden></div>
@@ -1199,16 +1217,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&languageOptions&&!languageOptions.hidden){languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false');languageTrigger?.focus()}
 });
-applyLanguage();</script>
+applyLanguage();window.__joseSplashReady?.();</script>
 
-<script>
-(()=>{
- const splash=document.getElementById('joseSplash');if(!splash)return;
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.body.classList.add('splash-active');
- const finish=()=>{splash.classList.add('is-leaving');window.setTimeout(()=>{splash.remove();document.body.classList.remove('splash-active')},700)};
- window.setTimeout(finish,reduced?500:4200);
-})();
-</script>
 </body>
 </html>
