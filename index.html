@@ -580,6 +580,18 @@ nav#nav button.on .ms,nav#nav button[data-page].on .ms{color:var(--accent)!impor
   nav#nav button:active{background:rgba(198,255,26,.08)!important}
 }
 
+
+/* Read-only all-sports prediction explorer */
+.prediction-search{display:block;width:calc(100% - 24px);height:48px;margin:0 12px 12px;padding:0 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
+.prediction-sports{padding-bottom:12px}
+.prediction-card{padding:16px;margin:0 12px 10px;cursor:default;user-select:text}
+.prediction-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mute);font-size:12px}
+.prediction-card .vs{margin:14px 0;font-size:15px}
+.prediction-card .vs b{color:var(--mute);font-size:11px}
+.prediction-unavailable{display:grid;gap:3px;padding:12px;border-radius:12px;background:#ffffff09;text-align:center}
+.prediction-unavailable strong{color:var(--mute);font-size:13px}
+.prediction-unavailable small,.prediction-source{color:var(--mute);font-size:11px}
+.prediction-source{margin-top:9px;text-align:center}
 </style>
 </head>
 <body>
@@ -597,7 +609,7 @@ nav#nav button.on .ms,nav#nav button[data-page].on .ms{color:var(--accent)!impor
   <section id="matches"><div id="controls"><div class="row" id="sports"><button class="chip on" data-sport="Soka">⚽ Soka</button><button class="chip " data-sport="Kikapu">🏀 Kikapu</button><button class="chip " data-sport="Tenisi">🎾 Tenisi</button><button class="chip " data-sport="Kriketi">🏏 Kriketi</button><button class="chip " data-sport="Raga">🏉 Raga</button><button class="chip " data-sport="Voliboli">🏐 Voliboli</button><button class="chip " data-sport="Mpira wa mikono">🤾 Mpira wa mikono</button><button class="chip " data-sport="Magongo">🏑 Magongo</button><button class="chip " data-sport="Hoki ya barafu">🏒 Hoki ya barafu</button><button class="chip " data-sport="Baseball">⚾ Baseball</button><button class="chip " data-sport="Soka la Marekani">🏈 Soka la Marekani</button><button class="chip " data-sport="Ndondi">🥊 Ndondi</button><button class="chip " data-sport="MMA">🥋 MMA</button><button class="chip " data-sport="Magari">🏎️ Magari</button><button class="chip " data-sport="Gofu">⛳ Gofu</button><button class="chip " data-sport="Riadha">🏃 Riadha</button><button class="chip " data-sport="Tenisi ya meza">🏓 Tenisi ya meza</button><button class="chip " data-sport="Badminton">🏸 Badminton</button></div><div class="row" id="dates"></div><div class="row" id="filters"></div></div><div id="list"></div><p class="note">Mechi na matokeo haya ni mfano tu, si halisi.</p></section>
   <section id="analysis" hidden><h2 class="title">Uchambuzi</h2><div class="seg" id="kind"><button class="on" data-kind="team">Timu</button><button data-kind="match">Mechi</button><button data-kind="table">Msimamo</button><button data-kind="vs">Linganisha</button></div><div id="pick"></div></section>
 <section id="news" hidden><h2 class="title">Habari</h2><div class="row" id="cats"></div><div id="feed"></div></section>
-<section id="tips" hidden><h2 class="title">Utabiri wako</h2><p class="note">Chagua 1 (nyumbani), X (sare) au 2 (ugenini). Ni mchezo wa kubashiri, si kamari.</p><div id="preds"></div></section>
+<section id="tips" hidden><h2 class="title">Sports Predictions</h2><p class="note">Ukurasa wa kusoma tu. Tafuta mechi au mchezo; prediction itaonekana tu data iliyothibitishwa ikipatikana kutoka kwa mtoa huduma.</p><input id="predictionSearch" class="prediction-search" type="search" placeholder="Tafuta timu, mechi au ligi..." autocomplete="off" aria-label="Tafuta predictions"><div class="row prediction-sports" id="predictionSports"></div><div id="predictionCards" aria-live="polite"></div></section>
 <section id="account" hidden><h2 class="title">Wasifu</h2><div class="grid" id="mystats"></div><button class="google" id="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M46 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.400a10.6 10.6 0 0 1-4.6 6.900v5.800h7.400C43.600 37.700 46 31.700 46 24.500z"/><path fill="#34A853" d="M24 47c6.200 0 11.4-2 15.200-5.500l-7.4-5.800c-2 1.400-4.700 2.200-7.8 2.200-6 0-11-4-12.9-9.500H3.500v6C7.3 41.900 15 47 24 47z"/><path fill="#FBBC05" d="M11.100 28.400a13.800 13.800 0 0 1 0-8.800v-6H3.500a23 23 0 0 0 0 20.800z"/><path fill="#EA4335" d="M24 10.100c3.400 0 6.400 1.200 8.800 3.400l6.6-6.600C35.400 3.200 30.200 1 24 1 15 1 7.3 6.1 3.500 13.600l7.6 6c1.9-5.500 6.9-9.500 12.900-9.500z"/></svg>Endelea na Google</button><p class="note" id="msg" role="status"></p>
 <h2>Fuata timu</h2><div class="follow" id="follow"></div>
 <h2>Mipangilio</h2><div id="prefs"></div></section>
@@ -734,8 +746,7 @@ const shirt=n=>`<svg class="tee" viewBox="0 0 48 48" aria-hidden="true"><path d=
 function tab(id,t){
   const m=data.find(v=>v.id===id);
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  const mine=preds[id],pc=[44,32,24];
-  const info=`<div class="box vote"><small>Nani atashinda?</small><div class="vrow">${shirt(m.h)}<div>${['1','X','2'].map((v,i)=>`<button class="${mine===v?'on':''}" data-vote="${id}:${v}"><b>${pc[i]}%</b><i></i><small>${[m.h,'Sare',m.a][i]}</small></button>`).join('')}</div>${shirt(m.a)}</div><small>Asilimia ni za mfano. Gusa kupiga kura.</small></div><h2>Taarifa za mechi</h2><div class="stat"><span>Ligi</span><b>${m.l}</b></div><div class="stat"><span>Muda</span><b>${m.t}</b></div><button class="google" data-deep="${id}">Uchambuzi na jezi</button>`;
+  const info=`<div class="box wide"><small>Prediction</small><h3>Haipatikani kwa sasa</h3><p class="note">Hakuna probability iliyothibitishwa kutoka kwa sports-data provider iliyounganishwa.</p></div><h2>Taarifa za mechi</h2><div class="stat"><span>Ligi</span><b>${m.l}</b></div><div class="stat"><span>Muda</span><b>${m.t}</b></div><button class="google" data-deep="${id}">Uchambuzi na jezi</button>`;
   const rows=TABLE.map((r,i)=>`<tr><td>${i+1}</td><td>${crest(r[0])}${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td></tr>`).join('');
   const stats=[['Magoli kwa mechi',3,''],['Magoli ya kufungwa',4,''],['Umiliki wa mpira',5,'%'],['Kona kwa mechi',6,'']];
   const statCard=`<article class="box wide stat3d"><div class="stat3d-head"><span>${crest(m.h)}<b>${m.h}</b></span><small>TEAM COMPARISON</small><span><b>${m.a}</b>${crest(m.a)}</span></div><div class="stat3d-body">${stats.map(([label,k,suffix])=>{const left=Number(T[m.h][k]),right=Number(T[m.a][k]),max=Math.max(left,right,1);return `<div class="stat3d-row"><b class="stat3d-value">${left}${suffix}</b><div class="stat3d-center"><span>${label}</span><div class="stat3d-bars"><i class="home-bar" style="width:${left/max*100}%"></i><i class="away-bar" style="width:${right/max*100}%"></i></div></div><b class="stat3d-value">${right}${suffix}</b></div>`}).join('')}</div><div class="stat3d-foot">Takwimu za mfano • Data halisi itaonekana ikipatikana kutoka chanzo cha mechi.</div></article>`;
@@ -790,17 +801,27 @@ picker();
 setTimeout(media);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let preds=load('preds',{}),mine=load('mine',[]),prefs=load('prefs',{}),cat='Zote';
+let mine=load('mine',[]),prefs=load('prefs',{}),cat='Zote',predictionSport='all',predictionQuery='';
 const NEWS=[['Mechi','Arsenal na Chelsea: mambo ya kuangalia','Habari ya mfano. Hapa itaonekana tathmini ya mechi kabla haijaanza.'],['Usajili','Dirisha la Januari linakaribia','Habari ya mfano. Taarifa za usajili zitaonekana hapa zikiwa na chanzo chake.'],['Ligi','Ratiba ya mwisho wa mwaka','Habari ya mfano. Muhtasari wa ratiba za ligi utaonekana hapa.']];
+const predictionSports=[['all','Michezo yote'],['Soka','Soka'],['Kikapu','Kikapu'],['Tenisi','Tenisi'],['Kriketi','Kriketi'],['Raga','Raga'],['Voliboli','Voliboli'],['Mpira wa mikono','Mpira wa mikono'],['Magongo','Magongo'],['Hoki ya barafu','Hoki ya barafu'],['Baseball','Baseball'],['Soka la Marekani','Soka la Marekani'],['Ndondi','Ndondi'],['MMA','MMA'],['Magari','Magari'],['Gofu','Gofu'],['Riadha','Riadha'],['Tenisi ya meza','Tenisi ya meza'],['Badminton','Badminton']];
+function renderPredictionCards(){
+ const sportBox=$('predictionSports'),cards=$('predictionCards');if(!sportBox||!cards)return;
+ sportBox.innerHTML=predictionSports.map(([key,label])=>`<button class="chip ${predictionSport===key?'on':''}" data-pred-sport="${key}">${label}</button>`).join('');
+ const query=predictionQuery.trim().toLowerCase();
+ const rows=data.filter(m=>(predictionSport==='all'||(m.sp||'Soka')===predictionSport)&&(`${m.h} ${m.a} ${m.l} ${m.sp||'Soka'}`).toLowerCase().includes(query));
+ cards.innerHTML=rows.length?rows.map(m=>`<article class="box pred prediction-card"><div class="prediction-card-head"><span>${m.sp||'Soka'} · ${m.l}</span><small>${m.s==='live'?'LIVE':m.s==='done'?'FT':m.t}</small></div><div class="vs"><span>${m.h}</span><b>VS</b><span>${m.a}</span></div><div class="prediction-unavailable"><strong>Prediction unavailable</strong><small>Hakuna probability iliyothibitishwa kwa sasa.</small></div><div class="prediction-source">Sample fixture · Data provider haijaunganishwa</div></article>`).join(''):'<p class="note">Hakuna mechi iliyopatikana. Jaribu jina jingine au chagua mchezo mwingine.</p>';
+}
 function extra(){
   $('cats').innerHTML=['Zote','Mechi','Usajili','Ligi'].map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join('');
   $('feed').innerHTML=NEWS.filter(n=>cat==='Zote'||n[0]===cat).map((n,i)=>`<details class="box news ${i?'':'lead'}"><summary><small>${n[0]} · Mfano</small><b>${n[1]}</b></summary><p>${n[2]}</p></details>`).join('');
-  $('preds').innerHTML=data.filter(m=>m.s==='next').map(m=>`<article class="box pred"><small>${m.l}, saa ${m.t}</small><div class="vs">${crest(m.h)}<span>${m.h} vs ${m.a}</span>${crest(m.a)}</div><div class="seg">${['1','X','2'].map(v=>`<button class="${preds[m.id]===v?'on':''}" data-pred="${m.id}:${v}">${v}</button>`).join('')}</div></article>`).join('');
-  $('mystats').innerHTML=[['Vipendwa',favs.length],['Utabiri',Object.keys(preds).length],['Timu unazofuata',mine.length]].map(x=>`<article class="box"><b>${x[1]}</b><small>${x[0]}</small></article>`).join('');
+  renderPredictionCards();
+  $('mystats').innerHTML=[['Vipendwa',favs.length],['Timu unazofuata',mine.length]].map(x=>`<article class="box"><b>${x[1]}</b><small>${x[0]}</small></article>`).join('');
   $('follow').innerHTML=Object.keys(T).map(n=>`<button class="${mine.includes(n)?'on':''}" data-follow="${n}" aria-pressed="${mine.includes(n)}">${crest(n)}<small>${n}</small></button>`).join('');
   $('prefs').innerHTML=[['goals','Arifa za magoli'],['start','Kikumbusho cha mechi'],['news','Habari za timu zangu']].map(p=>`<button class="item" role="switch" aria-checked="${!!prefs[p[0]]}" data-pref="${p[0]}"><span>${p[1]}</span><i class="sw"></i></button>`).join('')+'<p class="note">Chaguo zinahifadhiwa kwenye simu hii. Arifa bado hazijaunganishwa.</p>';
 }
 extra();
+$('predictionSearch')?.addEventListener('input',e=>{predictionQuery=e.target.value;renderPredictionCards()});
+$('predictionSports')?.addEventListener('click',e=>{const b=e.target.closest('[data-pred-sport]');if(!b)return;predictionSport=b.dataset.predSport;renderPredictionCards()});
 function side(o){$('side').classList.toggle('open',o);$('side').inert=!o;$('shade').hidden=!o;$('menu').setAttribute('aria-expanded',o)}
 $('shade').onclick=()=>side(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')side(false)});
@@ -816,7 +837,6 @@ document.addEventListener('click',e=>{
   if(x.filter){filter=x.filter;[...$('filters').children].forEach(c=>c.classList.toggle('on',c.dataset.filter===filter))}
   if(x.step||x.filter)dates();
   if(x.tab)tab(+x.id,x.tab);
-  if(x.vote){const [i,v]=x.vote.split(':');preds[i]=v;save('preds',preds);tab(+i,'info');extra();toast('Kura yako imehifadhiwa')}
   if(x.deep){const m=data.find(v=>v.id===+x.deep);open_([m.h,m.a],m.h+' vs '+m.a,'Mechi ya '+m.l)}
   if(x.fav){const id=+x.fav;favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];try{localStorage.setItem('favs',JSON.stringify(favs))}catch{}}
   if(x.page){
@@ -839,7 +859,6 @@ document.addEventListener('click',e=>{
   if(x.cat)cat=x.cat;
   if(x.fav)toast(favs.includes(+x.fav)?'Imeongezwa kwenye Vipendwa':'Imeondolewa kwenye Vipendwa');
   if(x.follow)toast(mine.includes(x.follow)?'Umeacha kufuata '+x.follow:'Sasa unafuata '+x.follow);
-  if(x.pred){toast('Utabiri umehifadhiwa');const [i,v]=x.pred.split(':');preds[i]=v;save('preds',preds)}
   if(x.follow){mine=mine.includes(x.follow)?mine.filter(n=>n!==x.follow):[...mine,x.follow];save('mine',mine)}
   if(x.pref){prefs[x.pref]=!prefs[x.pref];save('prefs',prefs)}
   if(b.id==='bell')toast('Huna arifa mpya');
