@@ -764,6 +764,13 @@ header{
 #menu[hidden]{display:none!important}
 @media(max-width:360px){#menu{left:7px!important;width:40px!important}}
 @media(min-width:480px){#menu{left:calc(50% - 230px)!important}}
+
+.sports-source-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 12px 2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--mute);font-size:11px}
+.sports-source-row span{min-width:0;line-height:1.4}
+.sports-source-row button{flex:0 0 auto;padding:7px 11px;border-radius:9px;background:var(--accent);color:#101112;font-size:11px;font-weight:700}
+.sports-source-row button:disabled{opacity:.55}
+.sports-attribution{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:5px 12px 16px;font-size:10px}
+.sports-attribution a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -778,7 +785,7 @@ header{
 </header>
 <div id="results" hidden></div>
 <main>
-  <section id="matches"><div id="controls"><div class="row" id="sports"><button class="chip on" data-sport="Soka">⚽ Soka</button><button class="chip " data-sport="Kikapu">🏀 Kikapu</button><button class="chip " data-sport="Tenisi">🎾 Tenisi</button><button class="chip " data-sport="Kriketi">🏏 Kriketi</button><button class="chip " data-sport="Raga">🏉 Raga</button><button class="chip " data-sport="Voliboli">🏐 Voliboli</button><button class="chip " data-sport="Mpira wa mikono">🤾 Mpira wa mikono</button><button class="chip " data-sport="Magongo">🏑 Magongo</button><button class="chip " data-sport="Hoki ya barafu">🏒 Hoki ya barafu</button><button class="chip " data-sport="Baseball">⚾ Baseball</button><button class="chip " data-sport="Soka la Marekani">🏈 Soka la Marekani</button><button class="chip " data-sport="Ndondi">🥊 Ndondi</button><button class="chip " data-sport="MMA">🥋 MMA</button><button class="chip " data-sport="Magari">🏎️ Magari</button><button class="chip " data-sport="Gofu">⛳ Gofu</button><button class="chip " data-sport="Riadha">🏃 Riadha</button><button class="chip " data-sport="Tenisi ya meza">🏓 Tenisi ya meza</button><button class="chip " data-sport="Badminton">🏸 Badminton</button></div><div class="row" id="dates"></div><div class="row" id="filters"></div></div><div id="list"></div><p class="note">Mechi na matokeo haya ni mfano tu, si halisi.</p></section>
+  <section id="matches"><div id="controls"><div class="row" id="sports"><button class="chip on" data-sport="Soka">⚽ Soka</button><button class="chip " data-sport="Kikapu">🏀 Kikapu</button><button class="chip " data-sport="Tenisi">🎾 Tenisi</button><button class="chip " data-sport="Kriketi">🏏 Kriketi</button><button class="chip " data-sport="Raga">🏉 Raga</button><button class="chip " data-sport="Voliboli">🏐 Voliboli</button><button class="chip " data-sport="Mpira wa mikono">🤾 Mpira wa mikono</button><button class="chip " data-sport="Magongo">🏑 Magongo</button><button class="chip " data-sport="Hoki ya barafu">🏒 Hoki ya barafu</button><button class="chip " data-sport="Baseball">⚾ Baseball</button><button class="chip " data-sport="Soka la Marekani">🏈 Soka la Marekani</button><button class="chip " data-sport="Ndondi">🥊 Ndondi</button><button class="chip " data-sport="MMA">🥋 MMA</button><button class="chip " data-sport="Magari">🏎️ Magari</button><button class="chip " data-sport="Gofu">⛳ Gofu</button><button class="chip " data-sport="Riadha">🏃 Riadha</button><button class="chip " data-sport="Tenisi ya meza">🏓 Tenisi ya meza</button><button class="chip " data-sport="Badminton">🏸 Badminton</button></div><div class="row" id="dates"></div><div class="row" id="filters"></div></div><div id="list"></div><div class="sports-source-row"><span id="dataStatus" role="status">Inapakia ratiba na matokeo kutoka vyanzo vya michezo...</span><button type="button" id="refreshSportsBtn">Refresh</button></div><div class="sports-attribution"><a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a><a href="https://www.thesportsdb.com/" target="_blank" rel="noopener noreferrer">TheSportsDB</a><a href="https://www.openligadb.de/" target="_blank" rel="noopener noreferrer">OpenLigaDB</a></div></section>
   <section id="analysis" hidden><h2 class="title">Uchambuzi</h2><div class="seg" id="kind"><button class="on" data-kind="team">Timu</button><button data-kind="match">Mechi</button><button data-kind="table">Msimamo</button><button data-kind="vs">Linganisha</button></div><div id="pick"></div></section>
 <section id="news" hidden><h2 class="title">Habari</h2><div class="row" id="cats"></div><div id="feed"></div></section>
 <section id="tips" hidden><h2 class="title">Utabiri wa michezo</h2><p class="note">Ukurasa wa kusoma tu. Tafuta mechi au mchezo; prediction itaonekana tu data iliyothibitishwa ikipatikana kutoka kwa mtoa huduma.</p><input id="predictionSearch" class="prediction-search" type="search" placeholder="Tafuta timu, mechi au ligi..." autocomplete="off" aria-label="Tafuta predictions"><div class="row prediction-sports" id="predictionSports"></div><div id="predictionCards" aria-live="polite"></div><section class="league-directory"><h3>League Directory</h3><p class="note">Tafuta ligi kwa nchi na mchezo. Orodha hutegemea ligi zinazopatikana kwa mtoa huduma.</p><input id="leagueSearch" class="prediction-search" type="search" placeholder="Tafuta jina la ligi..." autocomplete="off"><div class="league-filters"><select id="leagueCountry" aria-label="Chagua nchi"><option value="">Nchi zote</option></select><select id="leagueSport" aria-label="Chagua mchezo"><option value="">Michezo yote</option></select></div><p id="leagueStatus" class="note" role="status">Inapakia orodha ya ligi...</p><div id="leagueResults"></div></section></section>
@@ -797,8 +804,7 @@ header{
 function showAppDialog({title='Ujumbe',message='',confirm=false,confirmText='Endelea',cancelText='Ghairi',danger=false}={}){
  return new Promise(resolve=>{
   const shade=document.getElementById('appDialogShade'),heading=document.getElementById('appDialogTitle'),body=document.getElementById('appDialogMessage'),actions=document.getElementById('appDialogActions'),icon=document.getElementById('appDialogIcon');
-  if(!shade){resolve(false);return}
-  heading.textContent=title;body.textContent=String(message);icon.textContent=confirm?'?':'i';actions.replaceChildren();
+  if(!shade){resolve(false);return}  heading.textContent=title;body.textContent=String(message);icon.textContent=confirm?'?':'i';actions.replaceChildren();
   const finish=value=>{shade.hidden=true;document.removeEventListener('keydown',onKey);resolve(value)};
   const onKey=e=>{if(e.key==='Escape'){e.preventDefault();finish(false)}if(e.key==='Enter'&&confirm){e.preventDefault();finish(true)}};
   if(confirm){const cancel=document.createElement('button');cancel.type='button';cancel.textContent=cancelText;cancel.onclick=()=>finish(false);actions.append(cancel)}
@@ -840,6 +846,181 @@ const data=[
  {id:4,d:1,l:'Serie A',h:'Milan',a:'Roma',s:'next',t:'22:45'}
 ];
 let sport='Soka',day=0,filter='all',q='',page='matches';
+
+/* Multi-provider sports data: SportScore primary, TheSportsDB + OpenLigaDB football supplements. */
+const SPORTSCORE_TYPES={'Soka':'football','Kikapu':'basketball','Kriketi':'cricket','Tenisi':'tennis'};
+const SPORTSCORE_BASE='https://sportscore.com/api/widget/';
+const sportsDataCache=Object.create(null);
+let sportsDataBusy=false;
+function sportsText(v){return v==null?'':String(v).trim()}
+function sportsName(v){
+ if(typeof v==='string')return v;
+ if(!v||typeof v!=='object')return '';
+ return sportsText(v.name||v.teamName||v.strTeam||v.shortName||v.displayName||v.title);
+}
+function sportsDate(raw,time){
+ if(raw==null||raw==='')return null;
+ if(typeof raw==='number')return new Date(raw<1000000000000?raw*1000:raw);
+ let value=String(raw);
+ if(!value.includes('T')&&time)value+='T'+String(time).replace(/\s*(UTC|GMT)$/i,'');
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?null:d;
+}
+function sportsDayOffset(date){
+ if(!date)return 0;
+ const today=new Date();today.setHours(0,0,0,0);
+ const matchDay=new Date(date);matchDay.setHours(0,0,0,0);
+ return Math.round((matchDay-today)/86400000);
+}
+function sportsTime(date,fallback){
+ if(date&&!Number.isNaN(date.getTime()))return new Intl.DateTimeFormat('sw-TZ',{hour:'2-digit',minute:'2-digit',hour12:false}).format(date);
+ return sportsText(fallback)||'—';
+}
+function sportsHash(value){
+ let h=2166136261;for(const ch of String(value)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}
+ return 1000000+(h>>>0)%2000000000;
+}
+function sportsStatus(raw,hasScore,date){
+ const s=sportsText(raw).toLowerCase();
+ if(/live|in.?play|first half|second half|half.?time|1h|2h|ht|quarter|period|set|break/.test(s))return 'live';
+ if(/finished|full.?time|\bft\b|ended|complete|final|after.?extra/.test(s))return 'done';
+ if(hasScore&&date&&date.getTime()<Date.now()-3*60*60*1000)return 'done';
+ return 'next';
+}
+function normalizeSportScore(item,index,type,label){
+ const homeObj=item.homeTeam||item.home_team||item.home||item.team1||item.competitors?.[0];
+ const awayObj=item.awayTeam||item.away_team||item.away||item.team2||item.competitors?.[1];
+ const home=sportsName(homeObj)||sportsText(item.homeTeamName||item.home_name||item.team1Name);
+ const away=sportsName(awayObj)||sportsText(item.awayTeamName||item.away_name||item.team2Name);
+ if(!home||!away)return null;
+ const competition=item.competition||item.league||item.tournament||item.competitionName||item.leagueName;
+ const league=sportsName(competition)||sportsText(competition)||'Michezo';
+ const rawDate=item.kickoff||item.startTime||item.start_time||item.dateTime||item.utcDate||item.scheduledAt||item.date||item.matchDate||item.timestamp;
+ const date=sportsDate(rawDate,item.time||item.start_time_local);
+ const score=item.score||item.scores||item.result||{};
+ let homeScore=item.homeScore??item.home_score??item.homeGoals??item.goals?.home??score.home??score.homeScore??score.fullTime?.home??homeObj?.score;
+ let awayScore=item.awayScore??item.away_score??item.awayGoals??item.goals?.away??score.away??score.awayScore??score.fullTime?.away??awayObj?.score;
+ if(typeof score==='string'){
+  const parts=score.match(/(\d+)\s*[-:]\s*(\d+)/);
+  if(parts){homeScore=homeScore??parts[1];awayScore=awayScore??parts[2]}
+ }
+ const hasScore=homeScore!=null&&awayScore!=null&&homeScore!==''&&awayScore!=='';
+ const statusObj=item.status;
+ const statusRaw=[statusObj?.short,statusObj?.long,statusObj?.type,statusObj?.description,typeof statusObj==='string'?statusObj:'',item.state,item.statusText,item.period].filter(Boolean).join(' ');
+ const state=sportsStatus(statusRaw,hasScore,date);
+ const id=sportsHash(item.id||item.matchId||item.fixtureId||item.slug||[home,away,rawDate,index].join('|'));
+ const elapsed=item.minute??item.elapsed??statusObj?.elapsed;
+ return {
+  id,d:sportsDayOffset(date),sp:label,l:league,h:home,a:away,s:state,
+  t:state==='live'&&elapsed!=null?String(elapsed)+"'":sportsTime(date,item.time||item.startTime),
+  g:hasScore?[Number(homeScore),Number(awayScore)]:undefined,
+  source:'SportScore',externalId:item.id||item.matchId||item.slug||'',_dateKey:date?date.toISOString().slice(0,10):''
+ };
+}
+function normalizeTheSportsDB(item,index){
+ const home=sportsText(item.strHomeTeam),away=sportsText(item.strAwayTeam);
+ if(!home||!away)return null;
+ const date=sportsDate(item.dateEvent,item.strTime);
+ const hs=item.intHomeScore,as=item.intAwayScore,hasScore=hs!=null&&as!=null&&hs!==''&&as!=='';
+ return {
+  id:sportsHash(item.idEvent||[home,away,item.dateEvent,index].join('|')),
+  d:sportsDayOffset(date),sp:'Soka',l:item.strLeague||'Soka',h:home,a:away,
+  s:sportsStatus(item.strStatus||item.strProgress||'',hasScore,date),
+  t:sportsTime(date,item.strTime),
+  g:hasScore?[Number(hs),Number(as)]:undefined,
+  source:'TheSportsDB',externalId:item.idEvent||'',_dateKey:date?date.toISOString().slice(0,10):''
+ };
+}
+function normalizeOpenLiga(item,index){
+ const home=sportsText(item.Team1?.TeamName),away=sportsText(item.Team2?.TeamName);
+ if(!home||!away)return null;
+ const date=sportsDate(item.MatchDateTime);
+ const results=Array.isArray(item.MatchResults)?item.MatchResults:[];
+ const result=results.find(x=>Number(x.ResultTypeID)===2)||results[results.length-1];
+ const hs=result?.PointsTeam1,as=result?.PointsTeam2,hasScore=hs!=null&&as!=null;
+ return {
+  id:sportsHash(item.MatchID||[home,away,item.MatchDateTime,index].join('|')),
+  d:sportsDayOffset(date),sp:'Soka',l:item.LeagueName||'Bundesliga',h:home,a:away,
+  s:item.MatchIsFinished?'done':sportsStatus('',hasScore,date),
+  t:sportsTime(date,''),g:hasScore?[Number(hs),Number(as)]:undefined,
+  source:'OpenLigaDB',externalId:item.MatchID||'',_dateKey:date?date.toISOString().slice(0,10):''
+ };
+}
+async function sportsJson(url){
+ const response=await fetch(url,{headers:{Accept:'application/json'}});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ return response.json();
+}
+function sportsSelectedDate(){
+ const d=new Date();d.setDate(d.getDate()+day);
+ return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+}
+function mergeSportsMatches(groups){
+ const merged=[],seen=new Set();
+ groups.forEach(group=>group.forEach(match=>{
+  if(!match)return;
+  const key=[match.h.toLowerCase(),match.a.toLowerCase(),match._dateKey||match.d].join('|');
+  if(seen.has(key))return;
+  seen.add(key);merged.push(match);
+ }));
+ return merged;
+}
+async function refreshSportsData(targetSport=sport,force=false){
+ const type=SPORTSCORE_TYPES[targetSport];
+ const status=$('dataStatus'),button=$('refreshSportsBtn');
+ if(!type){
+  if(status)status.textContent=targetSport+' bado haijaunganishwa na vyanzo hivi vya bure.';
+  return;
+ }
+ const cacheKey=targetSport+'|'+day,cache=sportsDataCache[cacheKey];
+ if(cache&&!force&&Date.now()-cache.at<60000){
+  replaceSportsMatches(targetSport,cache.rows);
+  if(status)status.textContent=cache.label;
+  return;
+ }
+ if(sportsDataBusy)return;
+ sportsDataBusy=true;
+ if(button)button.disabled=true;
+ if(status)status.textContent='Inatafuta ratiba na matokeo halisi...';
+ const jobs=[sportsJson(SPORTSCORE_BASE+'matches/?sport='+type+'&limit=50&src=josetech-sport-tips').then(json=>{
+  const rows=Array.isArray(json.matches)?json.matches:Array.isArray(json.data)?json.data:[];
+  return rows.map((m,i)=>normalizeSportScore(m,i,type,targetSport)).filter(Boolean);
+ })];
+ if(targetSport==='Soka'){
+  const date=sportsSelectedDate();
+  jobs.push(sportsJson(API+'eventsday.php?d='+encodeURIComponent(date)+'&s=Soccer').then(json=>(json.events||[]).map(normalizeTheSportsDB).filter(Boolean)));
+  jobs.push(sportsJson('https://api.openligadb.de/getmatchdata/bl1').then(json=>(Array.isArray(json)?json:[]).map(normalizeOpenLiga).filter(m=>m&&m.d===day)));
+ }
+ try{
+  const settled=await Promise.allSettled(jobs);
+  const groups=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
+  const rows=mergeSportsMatches(groups);
+  if(rows.length){
+   const sources=[...new Set(rows.map(x=>x.source))];
+   const label='Data halisi: '+rows.length+' mechi · '+sources.join(' + ');
+   sportsDataCache[cacheKey]={at:Date.now(),rows,label};
+   replaceSportsMatches(targetSport,rows);
+   if(status)status.textContent=label;
+  }else{
+   const failures=settled.filter(x=>x.status==='rejected').length;
+   if(status)status.textContent=failures===jobs.length?'Vyanzo vya data havijajibu. Kwa sasa unaona data za mfano.':'Hakuna mechi zilizopatikana kwa siku hii. Data za mfano zimeachwa zionekane.';
+  }
+ }catch(error){
+  if(status)status.textContent='Imeshindikana kupata data. Data za mfano zimeachwa zionekane.';
+ }finally{
+  sportsDataBusy=false;if(button)button.disabled=false;
+ }
+}
+function replaceSportsMatches(targetSport,rows){
+ for(let i=data.length-1;i>=0;i--)if((data[i].sp||'Soka')===targetSport)data.splice(i,1);
+ data.push(...rows);
+ data.sort((a,b)=>(a.d||0)-(b.d||0));
+ render();
+ if(typeof renderPredictionCards==='function')renderPredictionCards();
+ if(page==='favourites')renderFavourites();
+ if(page==='notifications')renderTeamNotifications();
+}
+
 let favs=[];try{favs=JSON.parse(localStorage.getItem('favs'))||[]}catch{}
 
 function render(){
@@ -1095,6 +1276,7 @@ document.addEventListener('click',e=>{
   if(card&&!e.target.closest('button')){const m=data.find(v=>v.id===+card.querySelector('[data-fav]').dataset.fav);openMatch(m);return}
   const b=e.target.closest('button');if(!b)return;
   const x=b.dataset;
+  if(b.id==='refreshSportsBtn'){refreshSportsData(sport,true);return;}
   if(x.watchLive){
     const match=data.find(item=>item.id===Number(x.watchLive));
     let streamUrl=match&&(match.liveStreamUrl||match.streamUrl||match.live_url||match.stream_url||'');
@@ -1116,7 +1298,9 @@ document.addEventListener('click',e=>{
   if(x.openCollection){openCollections(x.openCollection);return}
   if(x.collectionTab){setCollectionTab(x.collectionTab);return}
   if(x.step)day+=+x.step;
+  if(x.step)refreshSportsData(sport);
   if(x.sport){sport=x.sport;mark($('sports'),b)}
+  if(x.sport)refreshSportsData(sport);
   if(x.filter){filter=x.filter;[...$('filters').children].forEach(c=>c.classList.toggle('on',c.dataset.filter===filter))}
   if(x.step||x.filter)dates();
   if(x.tab)tab(+x.id,x.tab);
@@ -1266,7 +1450,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&languageOptions&&!languageOptions.hidden){languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false');languageTrigger?.focus()}
 });
-applyLanguage();</script>
+applyLanguage();
+refreshSportsData(sport);
+</script>
 
 </body>
 </html>
