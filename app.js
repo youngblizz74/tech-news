@@ -1,3 +1,29 @@
+
+/* Convert accidental newline markers in visible text into real line breaks. */
+function cleanVisibleNewlineMarkers(root=document.body){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode()) nodes.push(walker.currentNode);
+ for(const node of nodes){
+  if(!node.parentElement || /^(SCRIPT|STYLE|TEXTAREA|INPUT)$/i.test(node.parentElement.tagName)) continue;
+  const value=node.nodeValue;
+  if(!value.includes("\\n") && !value.includes("/n")) continue;
+  const normalized=value.replaceAll("\\n","\n").replaceAll("/n","\n");
+  const parts=normalized.split("\n");
+  const fragment=document.createDocumentFragment();
+  parts.forEach((part,index)=>{if(index) fragment.appendChild(document.createElement("br"));if(part) fragment.appendChild(document.createTextNode(part));});
+  node.parentNode.replaceChild(fragment,node);
+ }
+}
+cleanVisibleNewlineMarkers();
+const newlineMarkerObserver=new MutationObserver(records=>{
+ for(const record of records){
+  if(record.type==="characterData") cleanVisibleNewlineMarkers(record.target.parentElement||document.body);
+  else record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE) cleanVisibleNewlineMarkers(node.parentElement||document.body);else if(node.nodeType===Node.ELEMENT_NODE) cleanVisibleNewlineMarkers(node);});
+ }
+});
+newlineMarkerObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+
 const sampleMatches = [
  {home:"Manchester City",away:"Liverpool",h:"MCI",a:"LIV",time:"18:30",league:"Premier League",state:"Inakuja",homeLogo:"382",awayLogo:"364"},
  {home:"Arsenal",away:"Chelsea",h:"ARS",a:"CHE",time:"20:00",league:"Premier League",state:"Inakuja",homeLogo:"359",awayLogo:"363"},
