@@ -597,6 +597,13 @@ nav#nav button.on .ms,nav#nav button[data-page].on .ms{color:var(--accent)!impor
 .league-directory h3{margin:0 0 8px}.league-directory .prediction-search{width:100%;margin:10px 0}
 .league-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.league-filters select{min-width:0;width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:11px;background:#171c1b;color:var(--text)}
 .league-item{display:grid;gap:4px;margin:8px 0;padding:12px}.league-item small{color:var(--mute);font-size:11px}
+/* Persistent navigation and team crest fallbacks */
+nav#nav{z-index:6;bottom:calc(10px + env(safe-area-inset-bottom));}
+#detail{z-index:5;padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+.crest{display:grid;place-items:center;overflow:hidden}
+.crest-mark{font-size:11px;font-weight:800;letter-spacing:-.5px;color:var(--text);text-shadow:0 1px 3px #000}
+.crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+.crest.has .crest-mark{display:none}
 </style>
 </head>
 <body>
@@ -714,7 +721,7 @@ Lazio:['#8fd0ee','#fff','Klabu ya mji wa Roma, Serie A',1.5,1.1,51,5.1],
 Milan:['#c8102e','#111','Klabu ya mji wa Milan, Serie A',1.8,1.1,54,5.5],
 Roma:['#8e1f2f','#f0bc42','Klabu ya mji wa Roma, Serie A',1.6,1.0,53,5.2]};
 // Weka nembo ulizopata kihalali kwenye folda logos/, mfano logos/arsenal.png
-const crest=n=>`<span class="crest" style="--c:${T[n]?.[0]||(n.endsWith('B')?'#7c4dff':'#0ea5a4')}" role="img" aria-label="${n}"><img src="${M[n]?.b||'logos/'+n.toLowerCase()+'.png'}" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`;
+const crest=n=>{const initials=String(n).trim().split(/\\s+/).map(v=>v[0]).join('').slice(0,3).toUpperCase();const badge=M[n]?.b||('logos/'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');return `<span class="crest" style="--c:${T[n]?.[0]||(n.endsWith('B')?'#7c4dff':'#0ea5a4')}" role="img" aria-label="${n}" title="${n}"><span class="crest-mark" aria-hidden="true">${initials}</span><img src="${badge}" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`};
 const jersey=n=>`<figure><div class="kit">${M[n]?.k?`<img src="${M[n].k}" alt="Jezi ya ${n}" onerror="this.outerHTML=shirt('${n}')">`:shirt(n)}</div><figcaption>${n}</figcaption></figure>`;
 let kind='team';
 // Nembo (strBadge) na jezi (strEquipment) kutoka TheSportsDB.
@@ -894,6 +901,8 @@ document.addEventListener('click',e=>{
   if(x.deep){const m=data.find(v=>v.id===+x.deep);open_([m.h,m.a],m.h+' vs '+m.a,'Mechi ya '+m.l)}
   if(x.fav){const id=+x.fav;favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];try{localStorage.setItem('favs',JSON.stringify(favs))}catch{}}
   if(x.page){
+    if(!$('detail').hidden)shut();
+    side(false);
     page=x.page;mark($('nav'),b);
     ['matches','analysis','news','tips','account'].forEach(p=>$(p).hidden=p!==page);
     scrollTo(0,0);
@@ -908,8 +917,8 @@ document.addEventListener('click',e=>{
   if(b.id==='back')history.back();
   if(b.id==='menu')side(true);
   if(b.id==='sclose')side(false);
-  if(x.go){side(false);$('nav').querySelector(`[data-page=${x.go==='favs'?'matches':x.go}]`).click();
-    if(x.go==='favs')$('filters').querySelector('[data-filter=fav]').click()}
+  if(x.go){side(false);const target=$('nav').querySelector(`[data-page="${x.go==='favs'?'matches':x.go}"]`);if(target)target.click();
+    if(x.go==='favs')$('filters').querySelector('[data-filter=fav]')?.click()}
   if(x.cat)cat=x.cat;
   if(x.fav)toast(favs.includes(+x.fav)?'Imeongezwa kwenye Vipendwa':'Imeondolewa kwenye Vipendwa');
   if(x.follow)toast(mine.includes(x.follow)?'Umeacha kufuata '+x.follow:'Sasa unafuata '+x.follow);
@@ -954,7 +963,7 @@ const SW_EN={
  "Habari ya mfano. Hapa itaonekana tathmini ya mechi kabla haijaanza.":"Sample news. A match preview will appear here before kickoff.","Habari ya mfano. Taarifa za usajili zitaonekana hapa zikiwa na chanzo chake.":"Sample news. Transfer updates with their sources will appear here.","Habari ya mfano. Muhtasari wa ratiba za ligi utaonekana hapa.":"Sample news. League schedule summaries will appear here.","Usajili":"Transfers","Dirisha la Januari linakaribia":"The January transfer window is approaching","Ratiba ya mwisho wa mwaka":"End-of-year schedule","Mechi":"Matches",
  "Fuata timu":"Follow teams","Timu unazofuata":"Teams you follow","Fuata":"Follow","Unafuata":"Following","Sasa unafuata":"Now following","Umeacha kufuata":"You unfollowed","Mgeni":"Guest","Habari,":"Hello,","Endelea na Google":"Continue with Google","Mipangilio":"Settings","Arifa za magoli":"Goal notifications","Kikumbusho cha mechi":"Match reminders","Habari za timu zangu":"News about my teams","Chaguo zinahifadhiwa kwenye simu hii. Arifa bado hazijaunganishwa.":"Preferences are saved on this device. Notifications are not connected yet.","Huna arifa mpya":"You have no new notifications",
  "Imenakiliwa":"Copied","Imeshindikana kushiriki":"Could not share","Imeongezwa kwenye Vipendwa":"Added to favourites","Imeondolewa kwenye Vipendwa":"Removed from favourites","Google login bado haijaunganishwa. Weka Firebase Auth au Google Identity Services hapa.":"Google sign-in is not connected yet. Configure Firebase Auth or Google Identity Services here.","Mechi ya":"Match: ","kati ya":"between","Mechi za ":"Matches for ","Habari, ":"Hello, ","Sasa unafuata ":"Now following ","Umeacha kufuata ":"You unfollowed ",
- "Taarifa":"Information","Ujumbe":"Message","Taarifa":"Information","Thibitisha":"Confirm","Endelea":"Continue","Ghairi":"Cancel","Sawa":"OK","Tafuta timu au ligi":"Search teams or leagues","Premier League":"Premier League","La Liga":"La Liga","Serie A":"Serie A"
+ "Taarifa":"Information","Ujumbe":"Message","Taarifa":"Information","Thibitisha":"Confirm","Endelea":"Continue","Ghairi":"Cancel","Sawa":"OK","Tafuta timu au ligi":"Search teams or leagues","Premier League":"Premier League","La Liga":"La Liga","Serie A":"Serie A","League Directory":"Orodha ya ligi","Tafuta ligi kwa nchi na mchezo. Orodha hutegemea ligi zinazopatikana kwa mtoa huduma.":"Search leagues by country and sport. The list depends on leagues available from the provider.","Tafuta jina la ligi...":"Search league name...","Chagua nchi":"Choose country","Nchi zote":"All countries","Michezo yote":"All sports","Inapakia ligi...":"Loading leagues...","Orodha ya awali imepakiwa. Chagua nchi na mchezo ili kutafuta ligi zaidi.":"Initial list loaded. Choose a country and sport to find more leagues.","Hakuna ligi zilizorudishwa. Tumia vichujio vya nchi na mchezo.":"No leagues returned. Use the country and sport filters.","Imeshindikana kupakia ligi. Angalia internet kisha jaribu tena.":"Could not load leagues. Check your internet connection and try again.","Hakuna ligi iliyopatikana kwa vichujio hivi.":"No leagues found for these filters.","Home":"Nyumbani","Search":"Tafuta","Upcoming":"Zijazo","Finished":"Zimeisha","Overview":"Taarifa","Lineup":"Kikosi","Statistics":"Takwimu","Analysis":"Uchambuzi","Predictions":"Utabiri wa michezo","Profile & settings":"Wasifu na mipangilio","Choose app language":"Chagua lugha ya app","Close menu":"Funga menyu","Open menu":"Fungua menyu"
 };
 const EN_SW=Object.fromEntries(Object.entries(SW_EN).map(([sw,en])=>[en,sw]));
 const languageTextOriginal=new WeakMap(),languageAttrOriginal=new WeakMap();
@@ -975,15 +984,16 @@ function translateNode(node){
  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
  const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
  textNodes.forEach(translateNode);
+ const elements=[node,...node.querySelectorAll('*')];
  const attrs=['placeholder','aria-label','title','alt'];
- attrs.forEach(attr=>{
-  if(!node.hasAttribute(attr))return;
-  let saved=languageAttrOriginal.get(node);
-  if(!saved){saved={};languageAttrOriginal.set(node,saved)}
-  if(!(attr in saved))saved[attr]=node.getAttribute(attr);
+ elements.forEach(el=>attrs.forEach(attr=>{
+  if(!el.hasAttribute(attr))return;
+  let saved=languageAttrOriginal.get(el);
+  if(!saved){saved={};languageAttrOriginal.set(el,saved)}
+  if(!(attr in saved))saved[attr]=el.getAttribute(attr);
   const translated=translateStable(saved[attr]);
-  if(node.getAttribute(attr)!==translated)node.setAttribute(attr,translated);
- });
+  if(el.getAttribute(attr)!==translated)el.setAttribute(attr,translated);
+ }));
 }
 function applyLanguage(){
  document.documentElement.lang=appLanguage;
