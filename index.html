@@ -708,6 +708,42 @@ header .bar:has(#search:not([hidden])) .acts{flex:0 0 auto}
  header .who small:last-child{display:none}
  header .acts .round{width:34px;height:34px;flex-basis:34px}
 }
+
+/* Keep the hamburger visible beside the header; use a genuinely transparent control */
+header{
+ left:60px;
+ right:12px;
+ width:calc(100% - 72px);
+ max-width:396px;
+}
+#menu{
+ position:fixed;
+ top:calc(20px + env(safe-area-inset-top));
+ left:10px;
+ z-index:6;
+ display:grid;
+ place-items:center;
+ width:42px;
+ height:42px;
+ padding:0;
+ color:var(--text);
+ background:transparent;
+ border:1px solid transparent;
+ border-radius:14px;
+ box-shadow:none;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+}
+#menu:active{background:transparent;transform:scale(.94)}
+#menu:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:360px){
+ header{left:54px;right:8px;width:calc(100% - 62px)}
+ #menu{left:7px;width:40px;height:42px}
+}
+@media(min-width:480px){
+ header{left:calc(50% - 174px);right:calc(50% - 228px);width:auto;max-width:none}
+ #menu{left:calc(50% - 230px)}
+}
 </style>
 </head>
 <body>
