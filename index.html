@@ -659,6 +659,22 @@ nav#nav button[data-page=matches]{padding-top:0}
 .match .watch-live{grid-column:1/-1;justify-self:stretch;min-height:42px;margin-top:8px;padding:10px 14px;border:1px solid #ff7a1a55;border-radius:12px;background:linear-gradient(100deg,#ff7a1a,#df4b20);color:#fff;font-weight:700;font-size:12px;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px}
 .match .watch-live .ms{font-size:18px}
 .match .watch-live:active{transform:scale(.98)}
+
+/* Lightweight in-page shimmer skeletons */
+body.splash-active{overflow:hidden}
+.shimmer-list{display:grid;gap:10px;margin:10px 0 14px}
+.shimmer-card{position:relative;overflow:hidden;isolation:isolate;min-height:78px;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(21,27,36,.82)}
+.shimmer-card::after{content:"";position:absolute;z-index:2;inset:0;transform:translateX(-110%);background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.11) 48%,rgba(255,255,255,.04) 54%,transparent 72%);animation:contentShimmer 1.35s ease-in-out infinite;will-change:transform;pointer-events:none}
+.shimmer-line,.shimmer-dot{display:block;background:linear-gradient(90deg,#ffffff0a,#ffffff18,#ffffff0a);border-radius:9px}
+.shimmer-line{height:10px;margin:7px 0;width:58%}
+.shimmer-line.long{width:82%}.shimmer-line.short{width:34%}.shimmer-line.wide{width:94%;height:13px}
+.shimmer-dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto}
+.shimmer-row{display:flex;align-items:center;gap:12px}
+.shimmer-row .shimmer-copy{flex:1;min-width:0}
+.shimmer-card.match-skeleton{min-height:104px}
+.shimmer-card.league-skeleton{min-height:66px}
+@keyframes contentShimmer{to{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.shimmer-card::after{animation:none;opacity:.35}}
 </style>
 </head>
 <body>
@@ -940,11 +956,20 @@ function renderPredictionCards(){
 const leagueApiBase='https://www.thesportsdb.com/api/v1/json/123/';
 let leagueCatalog=[],leagueCountries=[],leagueSports=[],leagueBusy=false;
 function leagueName(x){return x.strLeague||x.strLeagueAlternate||'Unnamed league'}
+
+function showShimmer(target,count=4,type='league'){
+ if(!target)return;
+ target.setAttribute('aria-busy','true');
+ target.innerHTML='<div class="shimmer-list" aria-hidden="true">'+Array.from({length:count},()=>type==='match'?'<div class="shimmer-card match-skeleton"><div class="shimmer-row"><i class="shimmer-dot"></i><div class="shimmer-copy"><i class="shimmer-line long"></i><i class="shimmer-line short"></i></div><i class="shimmer-dot"></i></div><i class="shimmer-line wide"></i></div>':'<div class="shimmer-card league-skeleton"><i class="shimmer-line long"></i><i class="shimmer-line short"></i></div>').join('')+'</div>';
+}
+function clearShimmer(target){if(target)target.removeAttribute('aria-busy')}
 function renderLeagueCatalog(){
  const q=($('leagueSearch')?.value||'').trim().toLowerCase();
  const country=$('leagueCountry')?.value||'',sport=$('leagueSport')?.value||'';
  const list=leagueCatalog.filter(x=>(!country||x.strCountry===country)&&(!sport||x.strSport===sport)&&leagueName(x).toLowerCase().includes(q));
- $('leagueResults').innerHTML=list.length?list.map(x=>`<article class="box league-item"><b>${leagueName(x)}</b><small>${x.strSport||'Sport'} · ${x.strCountry||'International'}</small></article>`).join(''):'<p class="note">Hakuna ligi iliyopatikana kwa vichujio hivi.</p>';
+ const results=$('leagueResults');
+ clearShimmer(results);
+ results.innerHTML=list.length?list.map(x=>`<article class="box league-item"><b>${leagueName(x)}</b><small>${x.strSport||'Sport'} · ${x.strCountry||'International'}</small></article>`).join(''):'<p class="note">Hakuna ligi iliyopatikana kwa vichujio hivi.</p>';
 }
 async function leagueFetch(path){
  const response=await fetch(leagueApiBase+path);
@@ -953,7 +978,7 @@ async function leagueFetch(path){
 }
 async function loadLeagueDirectory(){
  if(leagueBusy)return;leagueBusy=true;
- const status=$('leagueStatus');status.textContent='Inapakia ligi...';
+ const status=$('leagueStatus');status.textContent='Inapakia ligi...';showShimmer($('leagueResults'),5,'league');
  try{
   const [countries,sports,leagues]=await Promise.all([leagueFetch('all_countries.php'),leagueFetch('all_sports.php'),leagueFetch('all_leagues.php')]);
   leagueCountries=(countries.countries||[]).map(x=>x.name_en||x.strCountry).filter(Boolean).sort();
@@ -963,13 +988,13 @@ async function loadLeagueDirectory(){
   $('leagueSport').innerHTML='<option value="">Michezo yote</option>'+leagueSports.map(x=>`<option value="${x}">${x}</option>`).join('');
   status.textContent=leagueCatalog.length?'Orodha ya awali imepakiwa. Chagua nchi na mchezo ili kutafuta ligi zaidi.':'Hakuna ligi zilizorudishwa. Tumia vichujio vya nchi na mchezo.';
   renderLeagueCatalog();
- }catch(error){status.textContent='Imeshindikana kupakia ligi. Angalia internet kisha jaribu tena.'}
+ }catch(error){clearShimmer($('leagueResults'));$('leagueResults').innerHTML='<p class="note">Imeshindikana kupakia ligi. Angalia internet kisha jaribu tena.</p>';status.textContent='Imeshindikana kupakia ligi. Angalia internet kisha jaribu tena.'}
  finally{leagueBusy=false}
 }
 async function searchLeaguesByFilter(){
  const country=$('leagueCountry').value,sport=$('leagueSport').value;
  if(!country||!sport){renderLeagueCatalog();return}
- $('leagueStatus').textContent='Inatafuta ligi za '+country+' · '+sport+'...';
+ $('leagueStatus').textContent='Inatafuta ligi za '+country+' · '+sport+'...';showShimmer($('leagueResults'),4,'league');
  try{
   const result=await leagueFetch('search_all_leagues.php?c='+encodeURIComponent(country)+'&s='+encodeURIComponent(sport));
   const found=result.countries||result.leagues||[];
@@ -977,7 +1002,7 @@ async function searchLeaguesByFilter(){
   found.forEach(x=>{if(!ids.has(String(x.idLeague)))leagueCatalog.push(x)});
   $('leagueStatus').textContent=found.length?found.length+' ligi zimepatikana kwa kichujio hiki.':'Hakuna ligi zilizorudishwa kwa kichujio hiki.';
   renderLeagueCatalog();
- }catch(error){$('leagueStatus').textContent='Imeshindikana kutafuta ligi kwa sasa.'}
+ }catch(error){clearShimmer($('leagueResults'));$('leagueResults').innerHTML='<p class="note">Imeshindikana kutafuta ligi kwa sasa.</p>';$('leagueStatus').textContent='Imeshindikana kutafuta ligi kwa sasa.'}
 }
 
 function extra(){
@@ -1180,8 +1205,9 @@ applyLanguage();</script>
 (()=>{
  const splash=document.getElementById('joseSplash');if(!splash)return;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const finish=()=>{splash.classList.add('is-leaving');window.setTimeout(()=>splash.remove(),700)};
- window.setTimeout(finish,reduced?650:4850);
+ document.body.classList.add('splash-active');
+ const finish=()=>{splash.classList.add('is-leaving');window.setTimeout(()=>{splash.remove();document.body.classList.remove('splash-active')},700)};
+ window.setTimeout(finish,reduced?500:4200);
 })();
 </script>
 </body>
