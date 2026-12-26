@@ -744,6 +744,14 @@ header{
  header{left:calc(50% - 174px);right:calc(50% - 228px);width:auto;max-width:none}
  #menu{left:calc(50% - 230px)}
 }
+
+/* Circular broadcast-style LIVE control */
+.watch-live{width:58px;height:58px;min-width:58px;padding:7px 4px 6px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex-shrink:0;border:2px solid #e32636;border-radius:50%;color:#fff;background:linear-gradient(145deg,#303a35,#171e1b);box-shadow:inset 0 0 0 3px rgba(227,38,54,.10),0 0 12px rgba(227,38,54,.18);cursor:pointer;line-height:1;-webkit-tap-highlight-color:transparent}
+.watch-live .watch-live-icon{color:#ff4655;font-size:21px;line-height:22px}
+.watch-live-label{color:#fff;font-size:9px;font-weight:900;letter-spacing:1px;line-height:11px}
+.watch-live:active{transform:scale(.94)}
+.watch-live:focus-visible{outline:2px solid #ff6976;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.watch-live .watch-live-icon{animation:watchLivePulse 1.8s ease-in-out infinite}@keyframes watchLivePulse{0%,100%{opacity:1}50%{opacity:.58}}}
 </style>
 </head>
 <body>
@@ -833,7 +841,7 @@ function render(){
     <div class="teams"><p>${crest(m.h)}${m.h}</p><p>${crest(m.a)}${m.a}</p></div>
     <div class="score"><p>${m.g?m.g[0]:''}</p><p>${m.g?m.g[1]:''}</p></div>
     <button class="ms fav ${favs.includes(m.id)?'on':''}" data-fav="${m.id}" aria-label="Vipendwa">star</button>
-    ${m.s==='live'?'<button type="button" class="watch-live" data-watch-live="'+m.id+'"><span class="ms">play_circle</span> Watch Live</button>':''}
+    ${m.s==='live'?'<button type="button" class="watch-live" data-watch-live="'+m.id+'" aria-label="Watch live"><span class="ms watch-live-icon">sensors</span><span class="watch-live-label">LIVE</span></button>':''}
    </div>`).join('')).join('')||'<p class="note">Hakuna mechi hapa. Chagua siku nyingine au bonyeza nyota kwenye mechi.</p>';
 }
 function mark(box,el){[...box.children].forEach(b=>b.classList.toggle('on',b===el))}
