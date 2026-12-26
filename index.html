@@ -38,7 +38,7 @@
     <p class="drawer-label">NAVIGATION</p>
     <nav class="drawer-links" aria-label="Kurasa">
       <button class="drawer-link" data-drawer-go="home"><span>⌂</span> Nyumbani</button>
-      <button class="drawer-link" data-drawer-go="scores"><span>◷</span> Mechi na matokeo</button>
+      <button class="drawer-link" data-drawer-go="scores"><span>◷</span> Mechi na matokeo</button>\n      <button class="drawer-link" data-drawer-go="teams"><span>▣</span> Timu na jezi</button>
       <button class="drawer-link" data-drawer-go="analysis"><span>▥</span> Uchambuzi</button>
       <button class="drawer-link" data-drawer-go="profile"><span>◉</span> Wasifu</button>
     </nav>
@@ -91,6 +91,19 @@
       <p class="notice">Uchambuzi ni wa taarifa za michezo na elimu ya takwimu; si ahadi ya matokeo.</p>
     </section>
 
+    <section class="page" id="teams">
+      <div class="page-heading"><p class="eyebrow">VILABU NA JEZI</p><h1>Timu <span class="lime-dot">&amp; Jezi.</span></h1><p class="muted">Chagua klabu kuona nembo yake na muonekano wa jezi wa 3D.</p></div>
+      <div class="team-directory" id="teamDirectory" aria-label="Orodha ya timu"></div>
+      <div class="section-heading kit-section-heading"><h2>3D Jersey Studio</h2><span class="sample-tag">DESIGN PREVIEW</span></div>
+      <div class="kit-viewer-card">
+        <div class="kit-viewer-top"><div><span class="eyebrow">JEZI YA TIMU</span><h2 id="kitTeamName">Arsenal</h2><p id="kitSeasonLabel">Muonekano wa mfano · si jezi rasmi iliyothibitishwa</p></div><img id="kitTeamLogo" alt="Nembo ya timu iliyochaguliwa"></div>
+        <div class="kit-stage" id="kitStage"><div class="kit-loading" id="kitLoading">Inapakia 3D preview…</div><canvas id="kitCanvas" aria-label="Muonekano wa jezi ya 3D"></canvas></div>
+        <div class="kit-controls"><button id="kitFlip" type="button">Geuza mbele / nyuma</button><button id="kitReset" type="button">Rudisha mwonekano</button></div>
+        <p class="kit-hint">Buruta jezi kwa kidole au mouse ili kuizungusha.</p>
+      </div>
+      <p class="notice">Nembo za klabu zinaonyeshwa kwa marejeo ya utambulisho wa timu. Rangi na michoro ya jezi ni mfano wa 3D, si uthibitisho wa jezi rasmi za msimu.</p>
+    </section>
+
     <section class="page" id="settings">
       <div class="page-heading"><p class="eyebrow">AKAUNTI NA PROGRAMU</p><h1>Mipangilio<span class="lime-dot">.</span></h1><p class="muted">Dhibiti mapendeleo yako ya JOSETECH.</p></div>
       <div class="settings-profile"><div class="profile-avatar">JS</div><div><strong>Mgeni</strong><span class="muted">Akaunti ya JOSETECH</span></div></div>
@@ -109,10 +122,10 @@
 
   <nav class="bottom-nav" aria-label="Urambazaji mkuu">
     <button class="nav-item active" data-go="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Nyumbani</span></button>
-    <button class="nav-item" data-go="scores"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Mechi</span></button>
+    <button class="nav-item" data-go="scores"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Mechi</span></button>\n    <button class="nav-item" data-go="teams"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 5v14m8-14v14M4 9h16m-16 6h16"/></svg></span><span>Timu</span></button>
     <button class="nav-item" data-go="analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-5m4 5V7m4 9v-7m4 7v-3"/></svg></span><span>Uchambuzi</span></button>
     <button class="nav-item" data-go="profile"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Wasifu</span></button>
   </nav>
-  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>\n  <script src="app.js"></script>
 </body>
 </html>
