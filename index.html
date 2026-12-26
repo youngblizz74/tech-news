@@ -851,7 +851,7 @@ let sport='Soka',day=0,filter='all',q='',page='matches';
 const SPORTSCORE_TYPES={'Soka':'football','Kikapu':'basketball','Kriketi':'cricket','Tenisi':'tennis'};
 const SPORTSCORE_BASE='https://sportscore.com/api/widget/';
 const sportsDataCache=Object.create(null);
-let sportsDataBusy=false;
+const sportsDataBusy=new Set();
 function sportsText(v){return v==null?'':String(v).trim()}
 function sportsName(v){
  if(typeof v==='string')return v;
@@ -978,8 +978,8 @@ async function refreshSportsData(targetSport=sport,force=false){
   if(status)status.textContent=cache.label;
   return;
  }
- if(sportsDataBusy)return;
- sportsDataBusy=true;
+ if(sportsDataBusy.has(cacheKey))return;
+ sportsDataBusy.add(cacheKey);
  if(button)button.disabled=true;
  if(status)status.textContent='Inatafuta ratiba na matokeo halisi...';
  const jobs=[sportsJson(SPORTSCORE_BASE+'matches/?sport='+type+'&limit=50&src=josetech-sport-tips').then(json=>{
@@ -1008,7 +1008,7 @@ async function refreshSportsData(targetSport=sport,force=false){
  }catch(error){
   if(status)status.textContent='Imeshindikana kupata data. Data za mfano zimeachwa zionekane.';
  }finally{
-  sportsDataBusy=false;if(button)button.disabled=false;
+  sportsDataBusy.delete(cacheKey);if(button)button.disabled=false;
  }
 }
 function replaceSportsMatches(targetSport,rows){
