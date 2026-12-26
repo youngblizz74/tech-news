@@ -522,12 +522,24 @@ li::-webkit-details-marker,summary::-webkit-details-marker{display:none!importan
 details>summary{display:list-item;list-style:none!important;list-style-type:none!important;cursor:pointer}
 details>summary::marker{content:""!important}
 details>summary::-webkit-details-marker{display:none!important}
+
+/* Custom language picker — no native select/dropdown UI */
+.language-setting{position:relative}
+.language-trigger{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:#101112;color:var(--text);text-align:left;font:inherit;font-weight:600}
+.language-trigger .ms{color:var(--accent);transition:transform .2s}
+.language-trigger[aria-expanded=true] .ms{transform:rotate(180deg)}
+.language-options{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 7px);padding:6px;border:1px solid var(--line);border-radius:15px;background:#202226;box-shadow:0 14px 32px #000a}
+.language-options[hidden]{display:none!important}
+.language-options button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-radius:10px;color:var(--text);text-align:left;font:inherit}
+.language-options button[aria-checked=true]{background:#303a25;color:var(--accent);font-weight:700}
+.language-check{opacity:0;color:var(--accent);font-weight:800}
+.language-options button[aria-checked=true] .language-check{opacity:1}
 </style>
 </head>
 <body>
 <button class="ms" id="menu" aria-label="Fungua menyu" aria-expanded="false">menu</button>
 <div id="shade" hidden></div>
-<aside id="side" aria-label="Menyu" inert><div class="shead"><strong>JOSETECH SPORT TIPS</strong><button class="ms round" id="sclose" aria-label="Funga menyu">close</button></div><button data-go="matches"><span class="ms">home</span>Home</button><button data-go="analysis"><span class="ms">bar_chart</span>Uchambuzi</button><button data-go="news"><span class="ms">newspaper</span>Habari</button><button data-go="tips"><span class="ms">lightbulb</span>Tips</button><button data-go="account"><span class="ms">person</span>Wasifu na mipangilio</button><button data-go="favs"><span class="ms">star</span>Vipendwa</button><div class="language-setting"><label for="appLanguage">Lugha ya app / App language</label><select id="appLanguage" aria-label="Chagua lugha ya app"><option value="sw">Kiswahili</option><option value="en">English</option></select></div></aside>
+<aside id="side" aria-label="Menyu" inert><div class="shead"><strong>JOSETECH SPORT TIPS</strong><button class="ms round" id="sclose" aria-label="Funga menyu">close</button></div><button data-go="matches"><span class="ms">home</span>Home</button><button data-go="analysis"><span class="ms">bar_chart</span>Uchambuzi</button><button data-go="news"><span class="ms">newspaper</span>Habari</button><button data-go="tips"><span class="ms">lightbulb</span>Tips</button><button data-go="account"><span class="ms">person</span>Wasifu na mipangilio</button><button data-go="favs"><span class="ms">star</span>Vipendwa</button><div class="language-setting"><label id="languageLabel">Lugha ya app / App language</label><button type="button" id="languageTrigger" class="language-trigger" aria-haspopup="true" aria-expanded="false"><span id="languageCurrent">Kiswahili</span><span class="ms" aria-hidden="true">expand_more</span></button><div id="languageOptions" class="language-options" role="group" aria-label="Chagua lugha ya app" hidden><button type="button" data-language="sw"><span>Kiswahili</span><span class="language-check">✓</span></button><button type="button" data-language="en"><span>English</span><span class="language-check">✓</span></button></div></div></aside>
 <header>
   <div class="bar"><div class="who"><span class="avatar">JS</span><div><small>Habari,</small><h1>Mgeni 👋</h1><small>JOSETECH SPORT TIPS</small></div></div>
   <input id="search" placeholder="Tafuta timu au ligi" hidden><div class="acts"><button class="ms round" id="searchBtn" aria-label="Tafuta">search</button><button class="ms round bell" id="bell" aria-label="Arifa">notifications</button></div></div>
@@ -854,13 +866,47 @@ function applyLanguage(){
 }
 const languageObserver=new MutationObserver(()=>{if(!languageObserver.busy){languageObserver.busy=true;applyLanguage();languageObserver.busy=false}});
 languageObserver.observe(document.body,{childList:true,subtree:true});
-document.getElementById('appLanguage')?.addEventListener('change',e=>{
- appLanguage=e.target.value==='en'?'en':'sw';
- try{localStorage.setItem('appLanguage',appLanguage)}catch{}
- applyLanguage();
- toast(appLanguage==='en'?'Language changed to English':'Lugha imebadilishwa kuwa Kiswahili');
+const languageTrigger=document.getElementById('languageTrigger');
+const languageOptions=document.getElementById('languageOptions');
+function syncLanguagePicker(){
+ const current=document.getElementById('languageCurrent');
+ if(current)current.textContent=appLanguage==='en'?'English':'Kiswahili';
+ languageOptions?.querySelectorAll('[data-language]').forEach(button=>{
+  const selected=button.dataset.language===appLanguage;
+  button.setAttribute('aria-checked',String(selected));
+ });
+}
+languageTrigger?.addEventListener('click',()=>{
+ const opening=languageOptions.hidden;
+ languageOptions.hidden=!opening;
+ languageTrigger.setAttribute('aria-expanded',String(opening));
+});
+languageOptions?.addEventListener('click',e=>{
+ const option=e.target.closest('[data-language]');if(!option)return;
+ const next=option.dataset.language==='en'?'en':'sw';
+ if(next!==appLanguage){
+  appLanguage=next;
+  try{localStorage.setItem('appLanguage',appLanguage)}catch{}
+  applyLanguage();
+  toast(appLanguage==='en'?'Language changed to English':'Lugha imebadilishwa kuwa Kiswahili');
+ }
+ languageOptions.hidden=true;
+ languageTrigger?.setAttribute('aria-expanded','false');
+ syncLanguagePicker();
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.language-setting')){
+  if(languageOptions)languageOptions.hidden=true;
+  languageTrigger?.setAttribute('aria-expanded','false');
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&languageOptions&&!languageOptions.hidden){
+  languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false');languageTrigger?.focus();
+ }
 });
 applyLanguage();
+syncLanguagePicker();
 </script>
 </body>
 </html>
