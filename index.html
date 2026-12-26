@@ -785,14 +785,18 @@ function translateText(value,from,to){
  return Object.entries(dict).sort((a,b)=>b[0].length-a[0].length).reduce((out,[a,b])=>out.split(a).join(b),value);
 }
 function applyLanguage(){
- const from=appLanguage==='en'?'sw':'en',to=appLanguage;
+ const to=appLanguage;
  document.documentElement.lang=to;
- document.title=to==='en'?'JOSETECH SPORT TIPS':'JOSETECH SPORT TIPS';
+ document.title='JOSETECH SPORT TIPS';
+ const convert=value=>{
+  const swahili=translateText(value,'en','sw');
+  return to==='en'?translateText(swahili,'sw','en'):swahili;
+ };
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{if(n.parentElement?.closest('script,style,select option'))return;const next=translateText(n.nodeValue,from,to);if(next!==n.nodeValue)n.nodeValue=next});
+ nodes.forEach(n=>{if(n.parentElement?.closest('script,style,select option'))return;const next=convert(n.nodeValue);if(next!==n.nodeValue)n.nodeValue=next});
  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
-  ['placeholder','aria-label','title'].forEach(attr=>{const v=el.getAttribute(attr);if(v){const next=translateText(v,from,to);if(next!==v)el.setAttribute(attr,next)}});
+  ['placeholder','aria-label','title'].forEach(attr=>{const v=el.getAttribute(attr);if(v){const next=convert(v);if(next!==v)el.setAttribute(attr,next)}});
  });
  const picker=document.getElementById('appLanguage');if(picker)picker.value=appLanguage;
 }
