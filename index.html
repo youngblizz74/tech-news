@@ -681,6 +681,78 @@ body.splash-active{overflow:hidden}
 .shimmer-card.league-skeleton{min-height:66px}
 @keyframes contentShimmer{to{transform:translateX(110%)}}
 @media(prefers-reduced-motion:reduce){.shimmer-card::after{animation:none;opacity:.35}}
+
+/* Header responsive hardening — keep content inside the viewport */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+header{
+ width:calc(100% - 24px);
+ max-width:456px;
+ min-width:0;
+ left:12px;
+ right:12px;
+}
+header .bar{
+ display:flex;
+ width:100%;
+ min-width:0;
+ min-height:66px;
+ height:auto;
+ align-items:center;
+ gap:8px;
+ padding:9px 10px 9px 12px;
+}
+header .who{
+ flex:1 1 auto;
+ min-width:0;
+ max-width:calc(100% - 92px);
+ gap:clamp(6px,2vw,10px);
+ overflow:hidden;
+}
+header .who>div{flex:1 1 auto;min-width:0;overflow:hidden}
+header .who small,header .who h1{
+ display:block;
+ max-width:100%;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+header .who small{font-size:clamp(9px,2.7vw,11px)}
+header .who h1{font-size:clamp(13px,4vw,17px);line-height:1.2}
+header .avatar{
+ flex:0 0 clamp(36px,11vw,46px);
+ width:clamp(36px,11vw,46px);
+ height:clamp(36px,11vw,46px);
+}
+header .acts{flex:0 0 auto;gap:clamp(4px,1.5vw,8px);min-width:0}
+header .acts .round{
+ flex:0 0 clamp(36px,11vw,42px);
+ width:clamp(36px,11vw,42px);
+ height:clamp(36px,11vw,42px);
+}
+header .bar:has(#search:not([hidden])){gap:6px}
+header .bar:has(#search:not([hidden])) #search{
+ flex:1 1 0;
+ min-width:0;
+ max-width:none;
+ width:100%;
+ margin:0;
+ font-size:14px;
+}
+header .bar:has(#search:not([hidden])) .acts{flex:0 0 auto}
+@media(max-width:360px){
+ header{left:8px;right:8px;width:calc(100% - 16px)}
+ header .bar{padding:8px;gap:5px}
+ header .who{max-width:calc(100% - 82px);gap:6px}
+ header .who small{font-size:9px}
+ header .who h1{font-size:13px}
+ header .acts{gap:4px}
+ header .acts .round{width:36px;height:36px;flex-basis:36px}
+}
+@media(max-width:320px){
+ header .who{max-width:calc(100% - 76px)}
+ header .who small:last-child{display:none}
+ header .acts .round{width:34px;height:34px;flex-basis:34px}
+}
 </style>
 </head>
 <body class="splash-active">
