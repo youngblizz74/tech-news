@@ -721,7 +721,7 @@ Lazio:['#8fd0ee','#fff','Klabu ya mji wa Roma, Serie A',1.5,1.1,51,5.1],
 Milan:['#c8102e','#111','Klabu ya mji wa Milan, Serie A',1.8,1.1,54,5.5],
 Roma:['#8e1f2f','#f0bc42','Klabu ya mji wa Roma, Serie A',1.6,1.0,53,5.2]};
 // Weka nembo ulizopata kihalali kwenye folda logos/, mfano logos/arsenal.png
-const crest=n=>{const initials=String(n).trim().split(/\\s+/).map(v=>v[0]).join('').slice(0,3).toUpperCase();const badge=M[n]?.b||('logos/'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');return `<span class="crest" style="--c:${T[n]?.[0]||(n.endsWith('B')?'#7c4dff':'#0ea5a4')}" role="img" aria-label="${n}" title="${n}"><span class="crest-mark" aria-hidden="true">${initials}</span><img src="${badge}" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`};
+const crest=n=>{const initials=String(n).trim().split(/\s+/).map(v=>v[0]).join('').slice(0,3).toUpperCase();const badge=M[n]?.b||('logos/'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');return `<span class="crest" style="--c:${T[n]?.[0]||(n.endsWith('B')?'#7c4dff':'#0ea5a4')}" role="img" aria-label="${n}" title="${n}"><span class="crest-mark" aria-hidden="true">${initials}</span><img src="${badge}" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`};
 const jersey=n=>`<figure><div class="kit">${M[n]?.k?`<img src="${M[n].k}" alt="Jezi ya ${n}" onerror="this.outerHTML=shirt('${n}')">`:shirt(n)}</div><figcaption>${n}</figcaption></figure>`;
 let kind='team';
 // Nembo (strBadge) na jezi (strEquipment) kutoka TheSportsDB.
