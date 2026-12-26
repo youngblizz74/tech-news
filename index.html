@@ -263,6 +263,52 @@ body:has(header.gone) #menu{transform:translateY(-120px)}
 .avatar{width:42px;height:42px}
 .who,.who>div{min-width:0}
 .who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Stadium glass-card refresh */
+:root{--stadium-photo:url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=85")}
+.match,.item,.box,.stat,.news,.pred{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:rgba(17,22,31,.78)!important;
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+.match::before,.item::before,.box::before,.stat::before,.news::before,.pred::before{
+  content:"";position:absolute;z-index:-1;inset:-12px;
+  background-image:linear-gradient(115deg,rgba(7,10,18,.82),rgba(9,14,24,.68)),var(--stadium-photo);
+  background-size:cover;background-position:center;
+  filter:blur(5px) saturate(.82);opacity:.78;transform:scale(1.04);pointer-events:none
+}
+.match{border-radius:17px!important;border-left:3px solid rgba(198,244,50,.25)!important}
+.match.live{border-left-color:var(--live)!important}
+.match.top{background:rgba(25,42,38,.78)!important;color:var(--text)!important}
+.match.top .time,.match.top .live,.match.top .fav{color:inherit}
+.match .teams,.match .time,.match .score,.match .fav{position:relative;z-index:1}
+.item{border-radius:17px}
+.box,.stat{border-radius:20px}
+.hero{min-height:260px;padding:16px 14px 18px;border-radius:24px;background:rgba(12,20,31,.58)!important}
+.hero::before{background-image:linear-gradient(180deg,rgba(5,9,17,.36),rgba(5,9,17,.88)),var(--stadium-photo);background-position:center 42%;filter:blur(3px) saturate(.9);opacity:1}
+.hero h2{position:relative;margin-top:12px}
+.hero .one{position:relative;color:#e3e9f5}
+.hero .chip{position:relative;margin-top:12px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.kits{gap:10px;align-items:stretch;padding:8px 2px 4px}
+.kits figure{min-width:0;padding:10px 7px 8px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(7,12,22,.42));box-shadow:inset 0 1px rgba(255,255,255,.18),0 12px 26px rgba(0,0,0,.22)}
+.kit{position:relative;height:174px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 72%,rgba(198,244,50,.16),transparent 58%),linear-gradient(145deg,rgba(255,255,255,.08),rgba(0,0,0,.2))}
+.kit::after{content:"";position:absolute;left:15%;right:15%;bottom:13px;height:12px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(9px)}
+.kit img,.kit .tee{position:relative;z-index:1;width:auto!important;max-width:100%;max-height:150px!important;object-fit:contain;filter:drop-shadow(0 13px 10px rgba(0,0,0,.42))}
+.kit .tee{width:118px!important;height:132px!important}
+.kits figcaption{position:relative;z-index:1;margin-top:7px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.tcard{min-height:145px;padding:14px 8px}
+.tcard .crest{filter:drop-shadow(0 7px 8px rgba(0,0,0,.45))}
+.news.lead{min-height:190px;background:rgba(15,23,39,.72)!important}
+.news.lead::before{background-position:center 38%;opacity:.9}
+.pred{border-radius:20px}
+.pred .vs{position:relative}
+.ring-box,.mhead{background:rgba(14,20,31,.76)!important}
+#detail{background:linear-gradient(rgba(8,12,20,.94),rgba(8,12,20,.98)),var(--stadium-photo) center/cover fixed}
+#detail .hero{margin-bottom:12px}
+@media(max-width:360px){.kit{height:148px}.kit .tee{width:96px!important;height:112px!important}.kits{gap:6px}.kits figure{padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){.kit img,.kit .tee{filter:none}}
+
 </style>
 </head>
 <body>
