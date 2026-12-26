@@ -13,9 +13,11 @@ Open `index.html` in a browser. No package installation or paid service is requi
 - Profile placeholder
 - Responsive floating bottom navigation
 - Search across the home match list
+- Team directory with club crests loaded from ESPN's public image CDN
+- Interactive 3D jersey design preview with drag rotation and front/back flip
 
 ## Important data note
-The displayed fixtures are sample UI data only. They are not live fixtures or verified match information. Connect a legitimate sports-data API before presenting live scores, team statistics or player information as factual.
+The displayed fixtures are sample UI data only. They are not live fixtures or verified match information. The jersey viewer is an illustrative 3D design preview using team colours and a crest reference; it is not a verified official current-season kit. Connect a legitimate sports-data API before presenting live scores, team statistics or player information as factual.
 
 ## Next development steps
 1. Connect a real sports-data provider through a secure backend.
