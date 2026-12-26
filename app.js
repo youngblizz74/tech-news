@@ -13,8 +13,16 @@ document.querySelector("#homeMatches").innerHTML=sampleMatches.slice(0,2).map(ma
 document.querySelector("#allMatches").innerHTML=sampleMatches.map(matchMarkup).join("");
 const pages=[...document.querySelectorAll(".page")],navItems=[...document.querySelectorAll(".nav-item")];
 function navigate(id){pages.forEach(p=>p.classList.toggle("active",p.id===id));navItems.forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>navigate(el.dataset.go)));
-document.querySelector("#settingsToggle").addEventListener("click",()=>navigate("settings"));
+function closeDrawer(){document.body.classList.remove("drawer-open");document.querySelector("#drawerBackdrop").setAttribute("aria-hidden","true");document.querySelector("#settingsDrawer").setAttribute("aria-hidden","true");document.querySelector("#settingsToggle").setAttribute("aria-expanded","false");}
+function openDrawer(){document.body.classList.add("drawer-open");document.querySelector("#drawerBackdrop").setAttribute("aria-hidden","false");document.querySelector("#settingsDrawer").setAttribute("aria-hidden","false");document.querySelector("#settingsToggle").setAttribute("aria-expanded","true");}
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>{closeDrawer();navigate(el.dataset.go);}));
+document.querySelectorAll("[data-drawer-go]").forEach(el=>el.addEventListener("click",()=>{closeDrawer();navigate(el.dataset.drawerGo);}));
+document.querySelector("#drawerBackdrop").addEventListener("click",closeDrawer);
+document.querySelector("#drawerClose").addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+document.querySelector("#settingsToggle").setAttribute("aria-expanded","false");
+document.querySelector("#settingsToggle").addEventListener("click",openDrawer);
+document.querySelector("#drawerGoogle").addEventListener("click",()=>{closeDrawer();navigate("settings");googleNotice();});
 document.querySelector("#profileToggle").addEventListener("click",()=>navigate("profile"));
 document.querySelector("#searchToggle").addEventListener("click",()=>{const box=document.querySelector("#searchBox");box.classList.toggle("hidden");if(!box.classList.contains("hidden"))document.querySelector("#searchInput").focus();});
 document.querySelector("#searchInput").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#homeMatches .match-card").forEach(card=>card.style.display=card.textContent.toLowerCase().includes(q)?"grid":"none");});
