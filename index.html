@@ -28,6 +28,28 @@
     </div>
   </header>
 
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="settings-drawer" id="settingsDrawer" aria-label="Menyu ya pembeni" aria-hidden="true">
+    <div class="drawer-head">
+      <a class="brand" href="#home" data-drawer-go="home"><span class="brand-mark">J</span><span>JOSETECH <b>SPORT TIPS</b></span></a>
+      <button class="drawer-close" id="drawerClose" aria-label="Funga menyu">×</button>
+    </div>
+    <div class="drawer-user"><div class="profile-avatar">JS</div><div><strong>Mgeni</strong><span>Karibu JOSETECH</span></div></div>
+    <p class="drawer-label">NAVIGATION</p>
+    <nav class="drawer-links" aria-label="Kurasa">
+      <button class="drawer-link" data-drawer-go="home"><span>⌂</span> Nyumbani</button>
+      <button class="drawer-link" data-drawer-go="scores"><span>◷</span> Mechi na matokeo</button>
+      <button class="drawer-link" data-drawer-go="analysis"><span>▥</span> Uchambuzi</button>
+      <button class="drawer-link" data-drawer-go="profile"><span>◉</span> Wasifu</button>
+    </nav>
+    <p class="drawer-label">MAPENDELEO</p>
+    <div class="drawer-links">
+      <button class="drawer-link" data-drawer-go="settings"><span>⚙</span> Mipangilio yote</button>
+      <button class="drawer-link" id="drawerGoogle"><span class="google-g">G</span> Endelea na Google</button>
+    </div>
+    <div class="drawer-foot">JOSETECH SPORT TIPS <span>Habari · Ratiba · Takwimu</span></div>
+  </aside>
+
   <main id="app">
     <section class="page active" id="home">
       <div class="welcome-row">
@@ -69,7 +91,16 @@
       <p class="notice">Uchambuzi ni wa taarifa za michezo na elimu ya takwimu; si ahadi ya matokeo.</p>
     </section>
 
-    <section class="page" id="settings">\n      <div class="page-heading"><p class="eyebrow">AKAUNTI NA PROGRAMU</p><h1>Mipangilio<span class="lime-dot">.</span></h1><p class="muted">Dhibiti mapendeleo yako ya JOSETECH.</p></div>\n      <div class="settings-profile"><div class="profile-avatar">JS</div><div><strong>Mgeni</strong><span class="muted">Akaunti ya JOSETECH</span></div></div>\n      <div class="settings-section"><h3>AKAUNTI</h3><button class="settings-row" id="googleSignIn"><span class="google-g">G</span><span><b>Endelea na Google</b><small>Njia pekee ya kuingia</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◉</span><span><b>Wasifu wangu</b><small>Jina na picha ya akaunti</small></span><strong>›</strong></button></div>\n      <div class="settings-section"><h3>MAPENDELEO</h3><button class="settings-row"><span class="settings-symbol">◷</span><span><b>Arifa za mechi</b><small>Habari na vikumbusho vya mechi</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◎</span><span><b>Lugha</b><small>Kiswahili</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◐</span><span><b>Muonekano</b><small>Mandhari ya giza</small></span><strong>›</strong></button></div>\n      <div class="settings-section"><h3>TAARIFA</h3><button class="settings-row"><span class="settings-symbol">ⓘ</span><span><b>Kuhusu JOSETECH</b><small>Toleo na maelezo ya programu</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">▤</span><span><b>Faragha na masharti</b><small>Sera za matumizi</small></span><strong>›</strong></button></div>\n      <button class="settings-back" data-go="home">← Rudi Home</button>\n    </section>\n\n    <section class="page" id="profile">
+    <section class="page" id="settings">
+      <div class="page-heading"><p class="eyebrow">AKAUNTI NA PROGRAMU</p><h1>Mipangilio<span class="lime-dot">.</span></h1><p class="muted">Dhibiti mapendeleo yako ya JOSETECH.</p></div>
+      <div class="settings-profile"><div class="profile-avatar">JS</div><div><strong>Mgeni</strong><span class="muted">Akaunti ya JOSETECH</span></div></div>
+      <div class="settings-section"><h3>AKAUNTI</h3><button class="settings-row" id="googleSignIn"><span class="google-g">G</span><span><b>Endelea na Google</b><small>Njia pekee ya kuingia</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◉</span><span><b>Wasifu wangu</b><small>Jina na picha ya akaunti</small></span><strong>›</strong></button></div>
+      <div class="settings-section"><h3>MAPENDELEO</h3><button class="settings-row"><span class="settings-symbol">◷</span><span><b>Arifa za mechi</b><small>Habari na vikumbusho vya mechi</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◎</span><span><b>Lugha</b><small>Kiswahili</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">◐</span><span><b>Muonekano</b><small>Mandhari ya giza</small></span><strong>›</strong></button></div>
+      <div class="settings-section"><h3>TAARIFA</h3><button class="settings-row"><span class="settings-symbol">ⓘ</span><span><b>Kuhusu JOSETECH</b><small>Toleo na maelezo ya programu</small></span><strong>›</strong></button><button class="settings-row"><span class="settings-symbol">▤</span><span><b>Faragha na masharti</b><small>Sera za matumizi</small></span><strong>›</strong></button></div>
+      <button class="settings-back" data-go="home">← Rudi Home</button>
+    </section>
+
+    <section class="page" id="profile">
       <div class="page-heading"><p class="eyebrow">AKAUNTI YAKO</p><h1>Wasifu<span class="lime-dot">.</span></h1></div>
       <div class="profile-card"><div class="profile-avatar">JS</div><h2>Mgeni</h2><p class="muted">Karibu JOSETECH SPORT TIPS</p><button class="primary-button google-button" id="googleSignInProfile"><span class="google-g">G</span> Endelea na Google</button></div>
       <div class="settings-list"><button><span>⚙</span> Mipangilio <b>›</b></button><button><span>◈</span> Kuhusu sisi <b>›</b></button><button><span>ⓘ</span> Faragha na masharti <b>›</b></button></div>
@@ -77,10 +108,10 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Urambazaji mkuu">
-    <button class="nav-item active" data-go="home"><span class="nav-icon">⌂</span><span>Nyumbani</span></button>
-    <button class="nav-item" data-go="scores"><span class="nav-icon">◷</span><span>Mechi</span></button>
-    <button class="nav-item" data-go="analysis"><span class="nav-icon">▥</span><span>Uchambuzi</span></button>
-    <button class="nav-item" data-go="profile"><span class="nav-icon">◉</span><span>Wasifu</span></button>
+    <button class="nav-item active" data-go="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Nyumbani</span></button>
+    <button class="nav-item" data-go="scores"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Mechi</span></button>
+    <button class="nav-item" data-go="analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-5m4 5V7m4 9v-7m4 7v-3"/></svg></span><span>Uchambuzi</span></button>
+    <button class="nav-item" data-go="profile"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Wasifu</span></button>
   </nav>
   <script src="app.js"></script>
 </body>
