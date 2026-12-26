@@ -585,7 +585,7 @@ nav#nav button.on .ms,nav#nav button[data-page].on .ms{color:var(--accent)!impor
 <body>
 <button class="ms" id="menu" aria-label="Fungua menyu" aria-expanded="false">menu</button>
 <div id="shade" hidden></div>
-<aside id="side" aria-label="Menyu" inert><div class="shead"><strong>JOSETECH SPORT TIPS</strong><button class="ms round" id="sclose" aria-label="Funga menyu">close</button></div><button data-go="matches"><span class="ms">home</span>Home</button><button data-go="analysis"><span class="ms">bar_chart</span>Uchambuzi</button><button data-go="news"><span class="ms">newspaper</span>Habari</button><button data-go="tips"><span class="ms">lightbulb</span>Tips</button><button data-go="account"><span class="ms">person</span>Wasifu na mipangilio</button><button data-go="favs"><span class="ms">star</span>Vipendwa</button><div class="language-setting"><label id="languageLabel">Lugha ya app / App language</label><button type="button" id="languageTrigger" class="language-trigger" aria-haspopup="true" aria-expanded="false"><span id="languageCurrent">Kiswahili</span><span class="ms" aria-hidden="true">expand_more</span></button><div id="languageOptions" class="language-options" role="group" aria-label="Chagua lugha ya app" hidden><button type="button" data-language="sw"><span>Kiswahili</span><span class="language-check">✓</span></button><button type="button" data-language="en"><span>English</span><span class="language-check">✓</span></button></div></div></aside>
+<aside id="side" aria-label="Menyu" inert><div class="shead"><strong>JOSETECH SPORT TIPS</strong><button class="ms round" id="sclose" aria-label="Funga menyu">close</button></div><button data-go="matches"><span class="ms">home</span>Home</button><button data-go="analysis"><span class="ms">bar_chart</span>Uchambuzi</button><button data-go="news"><span class="ms">newspaper</span>Habari</button><button data-go="tips"><span class="ms">lightbulb</span>Tips</button><button data-go="account"><span class="ms">person</span>Wasifu na mipangilio</button><button data-go="favs"><span class="ms">star</span>Vipendwa</button><div class="language-setting"><label id="languageLabel">Lugha ya app</label><button type="button" id="languageTrigger" class="language-trigger" aria-haspopup="true" aria-expanded="false"><span id="languageCurrent">Kiswahili</span><span class="ms" aria-hidden="true">expand_more</span></button><div id="languageOptions" class="language-options" role="group" aria-label="Chagua lugha ya app" hidden><button type="button" data-language="sw"><span>Kiswahili</span><span class="language-check">✓</span></button><button type="button" data-language="en"><span>English</span><span class="language-check">✓</span></button></div></div></aside>
 <header>
   <div class="bar"><div class="who"><span class="avatar">JS</span><div><small>Habari,</small><h1>Mgeni 👋</h1><small>JOSETECH SPORT TIPS</small></div></div>
   <input id="search" placeholder="Tafuta timu au ligi" hidden><div class="acts"><button class="ms round" id="searchBtn" aria-label="Tafuta">search</button><button class="ms round bell" id="bell" aria-label="Arifa">notifications</button></div></div>
@@ -673,7 +673,7 @@ function mark(box,el){[...box.children].forEach(b=>b.classList.toggle('on',b===e
 
 function dates(){
   const d=new Date();d.setDate(d.getDate()+day);
-  const n=day===0?'Leo':d.toLocaleDateString('sw',{weekday:'long',day:'numeric',month:'short'});
+  const n=day===0?'Leo':d.toLocaleDateString((document.documentElement.lang==='en'?'en-GB':'sw-TZ'),{weekday:'long',day:'numeric',month:'short'});
   $('dates').innerHTML=`<button class="round lv ${filter==='live'?'on':''}" data-filter="${filter==='live'?'all':'live'}">LIVE</button><button class="round" data-step="-1" aria-label="Siku iliyopita">‹</button><b>${n}</b><button class="round" data-step="1" aria-label="Siku inayofuata">›</button>`;
 }
 dates();
@@ -868,91 +868,87 @@ const P={menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',close:'<path d="m6 6 12 12M1
 function paint(){document.querySelectorAll('.ms:not([data-i])').forEach(e=>{const n=e.textContent.trim();if(P[n]){e.dataset.i=n;e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`}})}
 new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});paint();
 
-/* App-wide language preference */
-const LANG={
-"Home":"Nyumbani","Matches":"Mechi","Analysis":"Uchambuzi","Profile":"Wasifu","Uchambuzi":"Analysis","Habari":"News","Tips":"Vidokezo","Wasifu na mipangilio":"Profile & settings","Vipendwa":"Favourites",
-"Lugha ya app":"App language","Chagua lugha ya app":"Choose app language","Kiswahili":"Swahili","English":"English",
-"Tafuta timu au ligi":"Search teams or leagues","Tafuta":"Search","Arifa":"Notifications","Funga menyu":"Close menu","Rudi":"Back","Shiriki":"Share",
-"Zote":"All","Soka":"Football","Kikapu":"Basketball","Tenisi":"Tennis","Kriketi":"Cricket","Raga":"Rugby","Voliboli":"Volleyball","Mpira wa mikono":"Handball","Magongo":"Field hockey","Hoki ya barafu":"Ice hockey","Soka la Marekani":"American football","Riadha":"Athletics",
-"Leo":"Today","Kesho":"Tomorrow","Jana":"Yesterday","Live":"Live","Inachezwa":"Live","Inayofuata":"Upcoming","Zilizopita":"Finished","Mechi zijazo":"Upcoming matches","Mechi zilizopita":"Finished matches",
-"Taarifa":"Overview","Lineup":"Line-up","Takwimu":"Statistics","Msimamo":"Standings","Timu":"Team","Timu ya kwanza":"First team","Timu ya pili":"Second team",
-"Nani atashinda?":"Who will win?","Sare":"Draw","Asilimia ni za mfano. Gusa kupiga kura.":"Percentages are examples. Tap to vote.","Taarifa za mechi":"Match information","Ligi":"League","Muda":"Time","Uchambuzi na jezi":"Analysis & kits","Takwimu za mfano":"Sample statistics","Takwimu ni za mfano tu.":"Statistics are examples only.","Hakuna mechi kwenye ratiba ya mfano.":"No matches in the sample schedule.",
-"Ushindi":"Wins","Kupoteza":"Losses","Sasa unafuata":"Following","Unafuata":"Following","Fuata":"Follow","Mechi za":"Matches for","Ulinganisho na wastani":"Comparison with average","Mstari mweupe ni wastani wa timu zote.":"The white line is the average for all teams.",
-"Habari ya mfano. Hapa itaonekana tathmini ya mechi kabla haijaanza.":"Sample news. A match preview will appear here before kickoff.","Habari ya mfano. Taarifa za usajili zitaonekana hapa zikiwa na chanzo chake.":"Sample news. Transfer updates with sources will appear here.","Habari ya mfano. Muhtasari wa ratiba za ligi utaonekana hapa.":"Sample news. League schedule summaries will appear here.",
-"Mechi":"Matches","Usajili":"Transfers","Arifa za magoli":"Goal notifications","Kikumbusho cha mechi":"Match reminders","Habari za timu zangu":"News about my teams","Chaguo zinahifadhiwa kwenye simu hii. Arifa bado hazijaunganishwa.":"Preferences are saved on this device. Notifications are not connected yet.",
-"Huna arifa mpya":"You have no new notifications","Imenakiliwa":"Copied","Imeshindikana kushiriki":"Could not share","Imeongezwa kwenye Vipendwa":"Added to favourites","Imeondolewa kwenye Vipendwa":"Removed from favourites","Utabiri umehifadhiwa":"Prediction saved","Kura yako imehifadhiwa":"Your vote has been saved",
-"Mechi ya":"Match in","kati ya":"between","Takwimu za mchezo huu zitaonekana ukiunganisha chanzo cha data.":"Match statistics will appear when a data source is connected.",
-"Mpangilio wa mfano — majina ya wachezaji yatajazwa kutoka data rasmi ya lineup.":"Sample formation — player names will be filled from an official lineup data source.",
-"Magoli kwa mechi":"Goals per match","Magoli ya kufungwa":"Goals conceded","Umiliki wa mpira":"Possession","Umiliki wa mpira (%)":"Possession (%)","Kona kwa mechi":"Corners per match",
-"Utabiri":"Predictions","Timu unazofuata":"Teams you follow","Vipendwa":"Favourites","Mgeni":"Guest","Habari,":"Hello,",
-"Premier League":"Premier League","La Liga":"La Liga","Serie A":"Serie A","Msimamo huu ni mfano tu.":"This table is sample data.","Hakuna kilichopatikana. Jaribu jina la timu au ligi.":"Nothing found. Try a team or league name.",
-"Mpangilio wa mfano":"Sample formation","Mfano":"Sample","TEAM COMPARISON":"TEAM COMPARISON","Data halisi itaonekana ikipatikana kutoka chanzo cha mechi.":"Real data will appear when available from a match data source."
+/* Complete app language system: stable source text + dynamic content translation */
+const SW_EN={
+ "Nyumbani":"Home","Home":"Home","Mechi":"Matches","Uchambuzi":"Analysis","Habari":"News","Vidokezo":"Tips","Wasifu":"Profile","Wasifu na mipangilio":"Profile & settings","Vipendwa":"Favourites",
+ "Lugha ya app":"App language","Chagua lugha ya app":"Choose app language","Kiswahili":"Swahili","English":"English","Fungua menyu":"Open menu","Funga menyu":"Close menu","Funga":"Close","Rudi":"Back","Shiriki":"Share","Tafuta":"Search","Arifa":"Notifications","Tafuta timu au ligi":"Search teams or leagues",
+ "Soka":"Football","Kikapu":"Basketball","Tenisi":"Tennis","Kriketi":"Cricket","Raga":"Rugby","Voliboli":"Volleyball","Mpira wa mikono":"Handball","Magongo":"Field hockey","Hoki ya barafu":"Ice hockey","Soka la Marekani":"American football","Riadha":"Athletics","Baseball":"Baseball","Ndondi":"Boxing","Magari":"Motorsport","Gofu":"Golf","Tenisi ya meza":"Table tennis","Badminton":"Badminton","MMA":"MMA",
+ "Zote":"All","Zijazo":"Upcoming","Zimeisha":"Finished","Vipendwa":"Favourites","Leo":"Today","Kesho":"Tomorrow","Jana":"Yesterday","Siku iliyopita":"Previous day","Siku inayofuata":"Next day","LIVE":"LIVE","Inachezwa":"Live","Mechi zijazo":"Upcoming matches","Mechi zilizopita":"Finished matches",
+ "Mechi na matokeo haya ni mfano tu, si halisi.":"These matches and results are examples only, not real.","Mechi na matokeo haya ni mfano tu.":"These matches and results are examples only.","Hakuna mechi hapa. Chagua siku nyingine au bonyeza nyota kwenye mechi.":"No matches here. Choose another day or tap the star on a match.","Hakuna mechi kwenye ratiba ya mfano.":"There are no matches in the sample schedule.","Hakuna kilichopatikana. Jaribu jina la timu au ligi.":"Nothing found. Try a team or league name.",
+ "Timu":"Team","Mechi":"Match","Msimamo":"Standings","Linganisha":"Compare","Taarifa":"Overview","Lineup":"Line-up","Takwimu":"Statistics","H2H":"H2H","Taarifa za mechi":"Match information","Ligi":"League","Muda":"Time","Uchambuzi na jezi":"Analysis & kits","Ushindi":"Wins","Sare":"Draws","Kupoteza":"Losses","Nani atashinda?":"Who will win?","Asilimia ni za mfano. Gusa kupiga kura.":"Percentages are examples. Tap to vote.","Takwimu za mfano":"Sample statistics","Takwimu ni za mfano tu.":"Statistics are examples only.","Msimamo huu ni mfano tu.":"This table is sample data.","Mpangilio wa mfano":"Sample formation","Mpangilio wa mfano — majina ya wachezaji yatajazwa kutoka data rasmi ya lineup.":"Sample formation — player names will be filled from an official lineup data source.","Msimamo wa ligi hii bado haupo.":"Standings for this league are not available yet.","Takwimu za mchezo huu zitaonekana ukiunganisha chanzo cha data.":"Match statistics will appear when a data source is connected.","Data halisi itaonekana ikipatikana kutoka chanzo cha mechi.":"Real data will appear when available from a match data source.","TEAM COMPARISON":"TEAM COMPARISON",
+ "Magoli kwa mechi":"Goals per match","Magoli ya kufungwa":"Goals conceded","Umiliki wa mpira":"Possession","Umiliki wa mpira (%)":"Possession (%)","Umiliki (%)":"Possession (%)","Kona kwa mechi":"Corners per match","Kona":"Corners","Kiwango":"Rating","Ulinganisho na wastani":"Comparison with average","Mstari mweupe ni wastani wa timu zote.":"The white line is the average for all teams.","Timu (mfano)":"Team (sample)","Mfano":"Sample",
+ "Utabiri wako":"Your predictions","Chagua 1 (nyumbani), X (sare) au 2 (ugenini). Ni mchezo wa kubashiri, si kamari.":"Choose 1 (home), X (draw), or 2 (away). This is a prediction activity, not gambling.","Utabiri":"Predictions","Utabiri umehifadhiwa":"Prediction saved","Kura yako imehifadhiwa":"Your vote has been saved",
+ "Habari ya mfano. Hapa itaonekana tathmini ya mechi kabla haijaanza.":"Sample news. A match preview will appear here before kickoff.","Habari ya mfano. Taarifa za usajili zitaonekana hapa zikiwa na chanzo chake.":"Sample news. Transfer updates with their sources will appear here.","Habari ya mfano. Muhtasari wa ratiba za ligi utaonekana hapa.":"Sample news. League schedule summaries will appear here.","Usajili":"Transfers","Dirisha la Januari linakaribia":"The January transfer window is approaching","Ratiba ya mwisho wa mwaka":"End-of-year schedule","Mechi":"Matches",
+ "Fuata timu":"Follow teams","Timu unazofuata":"Teams you follow","Fuata":"Follow","Unafuata":"Following","Sasa unafuata":"Now following","Umeacha kufuata":"You unfollowed","Mgeni":"Guest","Habari,":"Hello,","Endelea na Google":"Continue with Google","Mipangilio":"Settings","Arifa za magoli":"Goal notifications","Kikumbusho cha mechi":"Match reminders","Habari za timu zangu":"News about my teams","Chaguo zinahifadhiwa kwenye simu hii. Arifa bado hazijaunganishwa.":"Preferences are saved on this device. Notifications are not connected yet.","Huna arifa mpya":"You have no new notifications",
+ "Imenakiliwa":"Copied","Imeshindikana kushiriki":"Could not share","Imeongezwa kwenye Vipendwa":"Added to favourites","Imeondolewa kwenye Vipendwa":"Removed from favourites","Google login bado haijaunganishwa. Weka Firebase Auth au Google Identity Services hapa.":"Google sign-in is not connected yet. Configure Firebase Auth or Google Identity Services here.","Mechi ya":"Match: ","kati ya":"between","Mechi za ":"Matches for ","Habari, ":"Hello, ","Sasa unafuata ":"Now following ","Umeacha kufuata ":"You unfollowed ",
+ "Taarifa":"Information","Ujumbe":"Message","Taarifa":"Information","Thibitisha":"Confirm","Endelea":"Continue","Ghairi":"Cancel","Sawa":"OK","Tafuta timu au ligi":"Search teams or leagues","Premier League":"Premier League","La Liga":"La Liga","Serie A":"Serie A"
 };
-const LANG_BACK=Object.fromEntries(Object.entries(LANG).map(([sw,en])=>[en,sw]));
-let appLanguage=localStorage.getItem('appLanguage')==='en'?'en':'sw';
-function translateText(value,from,to){
- const dict=from==='sw'?LANG:LANG_BACK;
- return Object.entries(dict).sort((a,b)=>b[0].length-a[0].length).reduce((out,[a,b])=>out.split(a).join(b),value);
+const EN_SW=Object.fromEntries(Object.entries(SW_EN).map(([sw,en])=>[en,sw]));
+const languageTextOriginal=new WeakMap(),languageAttrOriginal=new WeakMap();
+let appLanguage='sw';try{appLanguage=localStorage.getItem('appLanguage')==='en'?'en':'sw'}catch{}
+function translateStable(value){
+ const dict=appLanguage==='en'?SW_EN:EN_SW;
+ return Object.entries(dict).sort((a,b)=>b[0].length-a[0].length).reduce((out,[from,to])=>out.split(from).join(to),value);
+}
+function translateNode(node){
+ if(node.nodeType===Node.TEXT_NODE){
+  if(!languageTextOriginal.has(node))languageTextOriginal.set(node,node.nodeValue);
+  const original=languageTextOriginal.get(node);
+  const translated=translateStable(original);
+  if(node.nodeValue!==translated)node.nodeValue=translated;
+  return;
+ }
+ if(node.nodeType!==Node.ELEMENT_NODE)return;
+ const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+ const textNodes=[];while(walker.nextNode())textNodes.push(walker.currentNode);
+ textNodes.forEach(translateNode);
+ const attrs=['placeholder','aria-label','title','alt'];
+ attrs.forEach(attr=>{
+  if(!node.hasAttribute(attr))return;
+  let saved=languageAttrOriginal.get(node);
+  if(!saved){saved={};languageAttrOriginal.set(node,saved)}
+  if(!(attr in saved))saved[attr]=node.getAttribute(attr);
+  const translated=translateStable(saved[attr]);
+  if(node.getAttribute(attr)!==translated)node.setAttribute(attr,translated);
+ });
 }
 function applyLanguage(){
- const to=appLanguage;
- document.documentElement.lang=to;
+ document.documentElement.lang=appLanguage;
  document.title='JOSETECH SPORT TIPS';
- const convert=value=>{
-  const swahili=translateText(value,'en','sw');
-  return to==='en'?translateText(swahili,'sw','en'):swahili;
- };
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{if(n.parentElement?.closest('script,style,select option'))return;const next=convert(n.nodeValue);if(next!==n.nodeValue)n.nodeValue=next});
- document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
-  ['placeholder','aria-label','title'].forEach(attr=>{const v=el.getAttribute(attr);if(v){const next=convert(v);if(next!==v)el.setAttribute(attr,next)}});
- });
- const picker=document.getElementById('appLanguage');if(picker)picker.value=appLanguage;
+ translateNode(document.body);
+ syncLanguagePicker();
 }
-const languageObserver=new MutationObserver(()=>{if(!languageObserver.busy){languageObserver.busy=true;applyLanguage();languageObserver.busy=false}});
+const languageObserver=new MutationObserver(records=>{
+ records.forEach(record=>record.addedNodes.forEach(node=>translateNode(node)));
+});
 languageObserver.observe(document.body,{childList:true,subtree:true});
 const languageTrigger=document.getElementById('languageTrigger');
 const languageOptions=document.getElementById('languageOptions');
 function syncLanguagePicker(){
  const current=document.getElementById('languageCurrent');
  if(current)current.textContent=appLanguage==='en'?'English':'Kiswahili';
- languageOptions?.querySelectorAll('[data-language]').forEach(button=>{
-  const selected=button.dataset.language===appLanguage;
-  button.setAttribute('aria-checked',String(selected));
- });
+ languageOptions?.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-checked',String(button.dataset.language===appLanguage)));
 }
 languageTrigger?.addEventListener('click',()=>{
- const opening=languageOptions.hidden;
- languageOptions.hidden=!opening;
+ const opening=languageOptions.hidden;languageOptions.hidden=!opening;
  languageTrigger.setAttribute('aria-expanded',String(opening));
 });
 languageOptions?.addEventListener('click',e=>{
  const option=e.target.closest('[data-language]');if(!option)return;
  const next=option.dataset.language==='en'?'en':'sw';
  if(next!==appLanguage){
-  appLanguage=next;
-  try{localStorage.setItem('appLanguage',appLanguage)}catch{}
+  appLanguage=next;try{localStorage.setItem('appLanguage',appLanguage)}catch{}
   applyLanguage();
   toast(appLanguage==='en'?'Language changed to English':'Lugha imebadilishwa kuwa Kiswahili');
  }
- languageOptions.hidden=true;
- languageTrigger?.setAttribute('aria-expanded','false');
- syncLanguagePicker();
+ languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false');syncLanguagePicker();
 });
 document.addEventListener('click',e=>{
- if(!e.target.closest('.language-setting')){
-  if(languageOptions)languageOptions.hidden=true;
-  languageTrigger?.setAttribute('aria-expanded','false');
- }
+ if(!e.target.closest('.language-setting')){if(languageOptions)languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false')}
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&languageOptions&&!languageOptions.hidden){
-  languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false');languageTrigger?.focus();
- }
+ if(e.key==='Escape'&&languageOptions&&!languageOptions.hidden){languageOptions.hidden=true;languageTrigger?.setAttribute('aria-expanded','false');languageTrigger?.focus()}
 });
-applyLanguage();
-syncLanguagePicker();
-</script>
+applyLanguage();</script>
 </body>
 </html>
