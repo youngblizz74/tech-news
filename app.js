@@ -174,6 +174,13 @@
     x.fillStyle=team.accent;x.font="bold 34px Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(team.short,64,66);
     return new THREE.CanvasTexture(c);
   }
+  function makeBackNumberTexture(team) {
+    const c=document.createElement("canvas");c.width=256;c.height=256;const x=c.getContext("2d");
+    x.clearRect(0,0,256,256);x.textAlign="center";x.textBaseline="middle";
+    x.font="900 170px Arial";x.lineWidth=8;x.strokeStyle="#00000055";x.strokeText("10",128,130);
+    x.fillStyle=team.accent;x.fillText("10",128,130);
+    return new THREE.CanvasTexture(c);
+  }
   function createJerseyShape() {
     const shape = new THREE.Shape();
     shape.moveTo(-.34,1.02);shape.lineTo(-.73,.78);shape.lineTo(-.98,.35);shape.lineTo(-.75,.16);
@@ -203,7 +210,7 @@
     });
     const crest = new THREE.Mesh(new THREE.PlaneGeometry(.25,.25),new THREE.MeshBasicMaterial({map:crestTexture,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
     crest.position.set(-.29,.38,.105);jerseyGroup.add(crest);
-    const backNumber = new THREE.Mesh(new THREE.PlaneGeometry(.7,.8),new THREE.MeshBasicMaterial({map:makeJerseyTexture(team,true),transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+    const backNumber = new THREE.Mesh(new THREE.PlaneGeometry(.7,.8),new THREE.MeshBasicMaterial({map:makeBackNumberTexture(team),transparent:true,side:THREE.DoubleSide,depthWrite:false}));
     backNumber.position.set(0,.03,-.125);backNumber.rotation.y=Math.PI;jerseyGroup.add(backNumber);
     // Neck opening accent and subtle fabric seams.
     const collar = new THREE.Mesh(new THREE.TorusGeometry(.16,.025,8,32),new THREE.MeshStandardMaterial({color:team.accent,roughness:.7}));
