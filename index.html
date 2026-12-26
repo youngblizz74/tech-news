@@ -592,6 +592,11 @@ nav#nav button.on .ms,nav#nav button[data-page].on .ms{color:var(--accent)!impor
 .prediction-unavailable strong{color:var(--mute);font-size:13px}
 .prediction-unavailable small,.prediction-source{color:var(--mute);font-size:11px}
 .prediction-source{margin-top:9px;text-align:center}
+
+.league-directory{margin:24px 12px 90px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.league-directory h3{margin:0 0 8px}.league-directory .prediction-search{width:100%;margin:10px 0}
+.league-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.league-filters select{min-width:0;width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:11px;background:#171c1b;color:var(--text)}
+.league-item{display:grid;gap:4px;margin:8px 0;padding:12px}.league-item small{color:var(--mute);font-size:11px}
 </style>
 </head>
 <body>
@@ -609,7 +614,7 @@ nav#nav button.on .ms,nav#nav button[data-page].on .ms{color:var(--accent)!impor
   <section id="matches"><div id="controls"><div class="row" id="sports"><button class="chip on" data-sport="Soka">⚽ Soka</button><button class="chip " data-sport="Kikapu">🏀 Kikapu</button><button class="chip " data-sport="Tenisi">🎾 Tenisi</button><button class="chip " data-sport="Kriketi">🏏 Kriketi</button><button class="chip " data-sport="Raga">🏉 Raga</button><button class="chip " data-sport="Voliboli">🏐 Voliboli</button><button class="chip " data-sport="Mpira wa mikono">🤾 Mpira wa mikono</button><button class="chip " data-sport="Magongo">🏑 Magongo</button><button class="chip " data-sport="Hoki ya barafu">🏒 Hoki ya barafu</button><button class="chip " data-sport="Baseball">⚾ Baseball</button><button class="chip " data-sport="Soka la Marekani">🏈 Soka la Marekani</button><button class="chip " data-sport="Ndondi">🥊 Ndondi</button><button class="chip " data-sport="MMA">🥋 MMA</button><button class="chip " data-sport="Magari">🏎️ Magari</button><button class="chip " data-sport="Gofu">⛳ Gofu</button><button class="chip " data-sport="Riadha">🏃 Riadha</button><button class="chip " data-sport="Tenisi ya meza">🏓 Tenisi ya meza</button><button class="chip " data-sport="Badminton">🏸 Badminton</button></div><div class="row" id="dates"></div><div class="row" id="filters"></div></div><div id="list"></div><p class="note">Mechi na matokeo haya ni mfano tu, si halisi.</p></section>
   <section id="analysis" hidden><h2 class="title">Uchambuzi</h2><div class="seg" id="kind"><button class="on" data-kind="team">Timu</button><button data-kind="match">Mechi</button><button data-kind="table">Msimamo</button><button data-kind="vs">Linganisha</button></div><div id="pick"></div></section>
 <section id="news" hidden><h2 class="title">Habari</h2><div class="row" id="cats"></div><div id="feed"></div></section>
-<section id="tips" hidden><h2 class="title">Utabiri wa michezo</h2><p class="note">Ukurasa wa kusoma tu. Tafuta mechi au mchezo; prediction itaonekana tu data iliyothibitishwa ikipatikana kutoka kwa mtoa huduma.</p><input id="predictionSearch" class="prediction-search" type="search" placeholder="Tafuta timu, mechi au ligi..." autocomplete="off" aria-label="Tafuta predictions"><div class="row prediction-sports" id="predictionSports"></div><div id="predictionCards" aria-live="polite"></div></section>
+<section id="tips" hidden><h2 class="title">Utabiri wa michezo</h2><p class="note">Ukurasa wa kusoma tu. Tafuta mechi au mchezo; prediction itaonekana tu data iliyothibitishwa ikipatikana kutoka kwa mtoa huduma.</p><input id="predictionSearch" class="prediction-search" type="search" placeholder="Tafuta timu, mechi au ligi..." autocomplete="off" aria-label="Tafuta predictions"><div class="row prediction-sports" id="predictionSports"></div><div id="predictionCards" aria-live="polite"></div><section class="league-directory"><h3>League Directory</h3><p class="note">Tafuta ligi kwa nchi na mchezo. Orodha hutegemea ligi zinazopatikana kwa mtoa huduma.</p><input id="leagueSearch" class="prediction-search" type="search" placeholder="Tafuta jina la ligi..." autocomplete="off"><div class="league-filters"><select id="leagueCountry" aria-label="Chagua nchi"><option value="">Nchi zote</option></select><select id="leagueSport" aria-label="Chagua mchezo"><option value="">Michezo yote</option></select></div><p id="leagueStatus" class="note" role="status">Inapakia orodha ya ligi...</p><div id="leagueResults"></div></section></section>
 <section id="account" hidden><h2 class="title">Wasifu</h2><div class="grid" id="mystats"></div><button class="google" id="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M46 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.400a10.6 10.6 0 0 1-4.6 6.900v5.800h7.400C43.600 37.700 46 31.700 46 24.500z"/><path fill="#34A853" d="M24 47c6.200 0 11.4-2 15.200-5.500l-7.4-5.800c-2 1.400-4.700 2.200-7.8 2.200-6 0-11-4-12.9-9.500H3.500v6C7.3 41.900 15 47 24 47z"/><path fill="#FBBC05" d="M11.100 28.400a13.800 13.800 0 0 1 0-8.800v-6H3.500a23 23 0 0 0 0 20.800z"/><path fill="#EA4335" d="M24 10.100c3.400 0 6.400 1.200 8.800 3.400l6.6-6.600C35.400 3.200 30.200 1 24 1 15 1 7.3 6.1 3.500 13.600l7.6 6c1.9-5.500 6.9-9.500 12.900-9.500z"/></svg>Endelea na Google</button><p class="note" id="msg" role="status"></p>
 <h2>Fuata timu</h2><div class="follow" id="follow"></div>
 <h2>Mipangilio</h2><div id="prefs"></div></section>
@@ -811,6 +816,51 @@ function renderPredictionCards(){
  const rows=data.filter(m=>(predictionSport==='all'||(m.sp||'Soka')===predictionSport)&&(`${m.h} ${m.a} ${m.l} ${m.sp||'Soka'}`).toLowerCase().includes(query));
  cards.innerHTML=rows.length?rows.map(m=>`<article class="box pred prediction-card"><div class="prediction-card-head"><span>${m.sp||'Soka'} · ${m.l}</span><small>${m.s==='live'?'LIVE':m.s==='done'?'FT':m.t}</small></div><div class="vs"><span>${m.h}</span><b>VS</b><span>${m.a}</span></div><div class="prediction-unavailable"><strong>Utabiri haupatikani</strong><small>Hakuna probability iliyothibitishwa kwa sasa.</small></div><div class="prediction-source">Ratiba ya mfano · Mtoa huduma wa data hajaunganishwa</div></article>`).join(''):'<p class="note">Hakuna mechi iliyopatikana. Jaribu jina jingine au chagua mchezo mwingine.</p>';
 }
+
+/* League directory powered by TheSportsDB catalog endpoints. */
+const leagueApiBase='https://www.thesportsdb.com/api/v1/json/123/';
+let leagueCatalog=[],leagueCountries=[],leagueSports=[],leagueBusy=false;
+function leagueName(x){return x.strLeague||x.strLeagueAlternate||'Unnamed league'}
+function renderLeagueCatalog(){
+ const q=($('leagueSearch')?.value||'').trim().toLowerCase();
+ const country=$('leagueCountry')?.value||'',sport=$('leagueSport')?.value||'';
+ const list=leagueCatalog.filter(x=>(!country||x.strCountry===country)&&(!sport||x.strSport===sport)&&leagueName(x).toLowerCase().includes(q));
+ $('leagueResults').innerHTML=list.length?list.map(x=>`<article class="box league-item"><b>${leagueName(x)}</b><small>${x.strSport||'Sport'} · ${x.strCountry||'International'}</small></article>`).join(''):'<p class="note">Hakuna ligi iliyopatikana kwa vichujio hivi.</p>';
+}
+async function leagueFetch(path){
+ const response=await fetch(leagueApiBase+path);
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ return response.json();
+}
+async function loadLeagueDirectory(){
+ if(leagueBusy)return;leagueBusy=true;
+ const status=$('leagueStatus');status.textContent='Inapakia ligi...';
+ try{
+  const [countries,sports,leagues]=await Promise.all([leagueFetch('all_countries.php'),leagueFetch('all_sports.php'),leagueFetch('all_leagues.php')]);
+  leagueCountries=(countries.countries||[]).map(x=>x.name_en||x.strCountry).filter(Boolean).sort();
+  leagueSports=(sports.sports||[]).map(x=>x.strSport).filter(Boolean).sort();
+  leagueCatalog=leagues.leagues||[];
+  $('leagueCountry').innerHTML='<option value="">Nchi zote</option>'+leagueCountries.map(x=>`<option value="${x}">${x}</option>`).join('');
+  $('leagueSport').innerHTML='<option value="">Michezo yote</option>'+leagueSports.map(x=>`<option value="${x}">${x}</option>`).join('');
+  status.textContent=leagueCatalog.length?'Orodha ya awali imepakiwa. Chagua nchi na mchezo ili kutafuta ligi zaidi.':'Hakuna ligi zilizorudishwa. Tumia vichujio vya nchi na mchezo.';
+  renderLeagueCatalog();
+ }catch(error){status.textContent='Imeshindikana kupakia ligi. Angalia internet kisha jaribu tena.'}
+ finally{leagueBusy=false}
+}
+async function searchLeaguesByFilter(){
+ const country=$('leagueCountry').value,sport=$('leagueSport').value;
+ if(!country||!sport){renderLeagueCatalog();return}
+ $('leagueStatus').textContent='Inatafuta ligi za '+country+' · '+sport+'...';
+ try{
+  const result=await leagueFetch('search_all_leagues.php?c='+encodeURIComponent(country)+'&s='+encodeURIComponent(sport));
+  const found=result.countries||result.leagues||[];
+  const ids=new Set(leagueCatalog.map(x=>String(x.idLeague)));
+  found.forEach(x=>{if(!ids.has(String(x.idLeague)))leagueCatalog.push(x)});
+  $('leagueStatus').textContent=found.length?found.length+' ligi zimepatikana kwa kichujio hiki.':'Hakuna ligi zilizorudishwa kwa kichujio hiki.';
+  renderLeagueCatalog();
+ }catch(error){$('leagueStatus').textContent='Imeshindikana kutafuta ligi kwa sasa.'}
+}
+
 function extra(){
   $('cats').innerHTML=['Zote','Mechi','Usajili','Ligi'].map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join('');
   $('feed').innerHTML=NEWS.filter(n=>cat==='Zote'||n[0]===cat).map((n,i)=>`<details class="box news ${i?'':'lead'}"><summary><small>${n[0]} · Mfano</small><b>${n[1]}</b></summary><p>${n[2]}</p></details>`).join('');
@@ -820,6 +870,10 @@ function extra(){
   $('prefs').innerHTML=[['goals','Arifa za magoli'],['start','Kikumbusho cha mechi'],['news','Habari za timu zangu']].map(p=>`<button class="item" role="switch" aria-checked="${!!prefs[p[0]]}" data-pref="${p[0]}"><span>${p[1]}</span><i class="sw"></i></button>`).join('')+'<p class="note">Chaguo zinahifadhiwa kwenye simu hii. Arifa bado hazijaunganishwa.</p>';
 }
 extra();
+loadLeagueDirectory();
+$('leagueSearch')?.addEventListener('input',renderLeagueCatalog);
+$('leagueCountry')?.addEventListener('change',searchLeaguesByFilter);
+$('leagueSport')?.addEventListener('change',searchLeaguesByFilter);
 $('predictionSearch')?.addEventListener('input',e=>{predictionQuery=e.target.value;renderPredictionCards()});
 $('predictionSports')?.addEventListener('click',e=>{const b=e.target.closest('[data-pred-sport]');if(!b)return;predictionSport=b.dataset.predSport;renderPredictionCards()});
 function side(o){$('side').classList.toggle('open',o);$('side').inert=!o;$('shade').hidden=!o;$('menu').setAttribute('aria-expanded',o)}
