@@ -895,6 +895,10 @@ function normalizeSportScore(item,index,type,label){
  if(!home||!away)return null;
  const competition=item.competition||item.league||item.tournament||item.competitionName||item.leagueName;
  const league=sportsName(competition)||sportsText(competition)||'Michezo';
+ const homeBadge=homeObj?.logo||homeObj?.badge||homeObj?.image||item.homeTeamLogo||item.home_logo||item.homeBadge;
+ const awayBadge=awayObj?.logo||awayObj?.badge||awayObj?.image||item.awayTeamLogo||item.away_logo||item.awayBadge;
+ if(typeof homeBadge==='string'&&/^https?:\/\//i.test(homeBadge)){liveTeamBadges[home]=homeBadge;M[home]={...(M[home]||{}),b:homeBadge};}
+ if(typeof awayBadge==='string'&&/^https?:\/\//i.test(awayBadge)){liveTeamBadges[away]=awayBadge;M[away]={...(M[away]||{}),b:awayBadge};}
  const rawDate=item.kickoff||item.startTime||item.start_time||item.dateTime||item.utcDate||item.scheduledAt||item.date||item.matchDate||item.timestamp;
  const date=sportsDate(rawDate,item.time||item.start_time_local);
  const score=item.score||item.scores||item.result||{};
@@ -920,6 +924,8 @@ function normalizeSportScore(item,index,type,label){
 function normalizeTheSportsDB(item,index){
  const home=sportsText(item.strHomeTeam),away=sportsText(item.strAwayTeam);
  if(!home||!away)return null;
+ if(item.strHomeTeamBadge){liveTeamBadges[home]=item.strHomeTeamBadge;M[home]={...(M[home]||{}),b:item.strHomeTeamBadge};}
+ if(item.strAwayTeamBadge){liveTeamBadges[away]=item.strAwayTeamBadge;M[away]={...(M[away]||{}),b:item.strAwayTeamBadge};}
  const date=sportsDate(item.dateEvent,item.strTime);
  const hs=item.intHomeScore,as=item.intAwayScore,hasScore=hs!=null&&as!=null&&hs!==''&&as!=='';
  return {
@@ -1028,7 +1034,9 @@ function render(){
   const fan=m=>load('mine',[]).some(n=>n===m.h||n===m.a);
   rows.sort((p,q)=>fan(q)-fan(p));
   const top=page==='matches'&&(rows.find(m=>m.s==='live')||rows[0]);
-  $('list').innerHTML=[...new Set(rows.map(m=>m.l))].map(l=>`<h2>${l}</h2>`+rows.filter(m=>m.l===l).map(m=>`
+  const featuredLeagueRank=name=>{const n=String(name||'').toLowerCase();const rules=[[/tanzania|ligi kuu bara|premier league.*tanzania|tanzanian premier/,0],[/english premier|premier league/,1],[/la liga|primera division/,2],[/serie a/,3],[/bundesliga/,4],[/ligue 1/,5],[/champions league/,6],[/europa league/,7],[/saudi pro/,8]];const hit=rules.find(([re])=>re.test(n));return hit?hit[1]:50};
+  const leagues=[...new Set(rows.map(m=>m.l))].sort((a,b)=>featuredLeagueRank(a)-featuredLeagueRank(b)||a.localeCompare(b));
+  $('list').innerHTML=leagues.map(l=>`<h2>${l}</h2>`+rows.filter(m=>m.l===l).map(m=>`
    <div class="match ${m.s}">
     <span class="time ${m.s==='live'?'live':''}">${m.t}</span>
     <div class="teams"><p>${crest(m.h)}${m.h}</p><p>${crest(m.a)}${m.a}</p></div>
@@ -1094,7 +1102,8 @@ Lazio:['#8fd0ee','#fff','Klabu ya mji wa Roma, Serie A',1.5,1.1,51,5.1],
 Milan:['#c8102e','#111','Klabu ya mji wa Milan, Serie A',1.8,1.1,54,5.5],
 Roma:['#8e1f2f','#f0bc42','Klabu ya mji wa Roma, Serie A',1.6,1.0,53,5.2]};
 // Weka nembo ulizopata kihalali kwenye folda logos/, mfano logos/arsenal.png
-const crest=n=>{const initials=String(n).trim().split(/\s+/).map(v=>v[0]).join('').slice(0,3).toUpperCase();const badge=M[n]?.b||('logos/'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');return `<span class="crest" style="--c:${T[n]?.[0]||(n.endsWith('B')?'#7c4dff':'#0ea5a4')}" role="img" aria-label="${n}" title="${n}"><span class="crest-mark" aria-hidden="true">${initials}</span><img src="${badge}" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`};
+const liveTeamBadges=Object.create(null);
+const crest=n=>{const initials=String(n).trim().split(/\s+/).map(v=>v[0]).join('').slice(0,3).toUpperCase();const badge=M[n]?.b||liveTeamBadges[n]||('logos/'+String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');return `<span class="crest" style="--c:${T[n]?.[0]||(n.endsWith('B')?'#7c4dff':'#0ea5a4')}" role="img" aria-label="${n}" title="${n}"><span class="crest-mark" aria-hidden="true">${initials}</span><img src="${badge}" alt="" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`};
 const jersey=n=>`<figure><div class="kit">${M[n]?.k?`<img src="${M[n].k}" alt="Jezi ya ${n}" onerror="this.outerHTML=shirt('${n}')">`:shirt(n)}</div><figcaption>${n}</figcaption></figure>`;
 let kind='team';
 // Nembo (strBadge) na jezi (strEquipment) kutoka TheSportsDB.
