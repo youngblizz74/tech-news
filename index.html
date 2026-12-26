@@ -752,6 +752,18 @@ header{
 .watch-live:active{transform:scale(.94)}
 .watch-live:focus-visible{outline:2px solid #ff6976;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.watch-live .watch-live-icon{animation:watchLivePulse 1.8s ease-in-out infinite}@keyframes watchLivePulse{0%,100%{opacity:1}50%{opacity:.58}}}
+
+/* Home-only controls: circular broadcast LIVE filter and adjacent hamburger */
+#dates .lv{width:54px!important;height:54px!important;min-width:54px!important;padding:5px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid #ff4655!important;border-radius:50%!important;background:linear-gradient(145deg,#303a35,#171e1b)!important;color:#fff!important;box-shadow:inset 0 0 0 3px #ff46551a,0 0 12px #ff46552e;animation:none!important;font-size:0}
+#dates .lv .lv-icon{font-size:20px;line-height:21px;color:#ff4655}
+#dates .lv .lv-label{font-size:9px;line-height:11px;font-weight:900;letter-spacing:1px;color:#fff}
+#dates .lv::after{display:none!important}
+#dates .lv.on{background:#54232a!important;border-color:#ff6976!important;color:#fff!important}
+#menu{top:calc(20px + env(safe-area-inset-top))!important;left:10px!important;width:42px!important;height:42px!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:4!important}
+#menu:active{background:transparent!important;transform:scale(.94)}
+#menu[hidden]{display:none!important}
+@media(max-width:360px){#menu{left:7px!important;width:40px!important}}
+@media(min-width:480px){#menu{left:calc(50% - 230px)!important}}
 </style>
 </head>
 <body>
@@ -855,7 +867,7 @@ function setCollectionTab(tab){
 }
 function openCollections(tab='teams'){
  if(!$('detail').hidden)shut();
- side(false);page='favourites';
+ side(false);page='favourites';syncHomeMenu();
  ['matches','analysis','news','tips','account','favourites','notifications'].forEach(p=>$(p).hidden=p!=='favourites');
  $('controls').hidden=true;renderFavourites();setCollectionTab(tab);scrollTo(0,0);
 }
@@ -878,7 +890,7 @@ function renderTeamNotifications(){
 function dates(){
   const d=new Date();d.setDate(d.getDate()+day);
   const n=day===0?'Leo':d.toLocaleDateString((document.documentElement.lang==='en'?'en-GB':'sw-TZ'),{weekday:'long',day:'numeric',month:'short'});
-  $('dates').innerHTML=`<button class="round lv ${filter==='live'?'on':''}" data-filter="${filter==='live'?'all':'live'}">LIVE</button><button class="round" data-step="-1" aria-label="Siku iliyopita">‹</button><b>${n}</b><button class="round" data-step="1" aria-label="Siku inayofuata">›</button>`;
+  $('dates').innerHTML=`<button class="round lv ${filter==='live'?'on':''}" data-filter="${filter==='live'?'all':'live'}" aria-label="LIVE"><span class="ms lv-icon">sensors</span><span class="lv-label">LIVE</span></button><button class="round" data-step="-1" aria-label="Siku iliyopita">‹</button><b>${n}</b><button class="round" data-step="1" aria-label="Siku inayofuata">›</button>`;
 }
 dates();
 $('filters').innerHTML=[['all','Zote','sports_soccer'],['next','Zijazo','schedule'],['done','Zimeisha','check_circle'],['fav','Vipendwa','star']]
@@ -951,7 +963,7 @@ function openMatch(m){
   $('detail').innerHTML=`<button class="ms round" id="back" aria-label="Rudi">arrow_back</button><h2>${m.l}</h2>
   <div class="box mhead"><div>${crest(m.h)}<b>${m.h}</b></div><div><strong class="${m.s==='live'?'live':''}">${m.g?m.g.join(' - '):m.t}</strong><small>${m.g?m.t:day===0?'Leo':''}</small></div><div>${crest(m.a)}<b>${m.a}</b></div></div>
   <div class="tabs">${[['info','Taarifa'],['line','Lineup'],['stats','Takwimu'],['table','Msimamo'],['h2h','H2H']].map(x=>`<button data-tab="${x[0]}" data-id="${m.id}">${x[1]}</button>`).join('')}</div><div id="tabbody"></div>`;
-  $('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';history.pushState({d:1},'');tab(m.id,'info');
+  $('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';syncHomeMenu();history.pushState({d:1},'');tab(m.id,'info');
 }
 const LG=n=>Object.keys(T).indexOf(n)<4?'Premier League':['Sevilla','Valencia','Girona','Getafe'].includes(n)?'La Liga':'Serie A';
 // Data za mfano zinazotokana na takwimu za kila timu
@@ -987,7 +999,7 @@ function open_(names,title,desc){
   $('detail').hidden=false;$('detail').scrollTop=0;document.body.style.overflow='hidden';
   history.pushState({d:1},'');
 }
-function shut(){$('detail').hidden=true;document.body.style.overflow=''}
+function shut(){$('detail').hidden=true;document.body.style.overflow='';syncHomeMenu()}
 addEventListener('popstate',shut);
 picker();
 setTimeout(media);
@@ -1072,6 +1084,7 @@ $('leagueCountry')?.addEventListener('change',searchLeaguesByFilter);
 $('leagueSport')?.addEventListener('change',searchLeaguesByFilter);
 $('predictionSearch')?.addEventListener('input',e=>{predictionQuery=e.target.value;renderPredictionCards()});
 $('predictionSports')?.addEventListener('click',e=>{const b=e.target.closest('[data-pred-sport]');if(!b)return;predictionSport=b.dataset.predSport;renderPredictionCards()});
+function syncHomeMenu(){ $('menu').hidden=page!=='matches'||!$('detail').hidden; }
 function side(o){$('side').classList.toggle('open',o);$('side').inert=!o;$('shade').hidden=!o;$('menu').setAttribute('aria-expanded',o)}
 $('shade').onclick=()=>side(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')side(false)});
@@ -1112,7 +1125,7 @@ document.addEventListener('click',e=>{
   if(x.page){
     if(!$('detail').hidden)shut();
     side(false);
-    page=x.page;mark($('nav'),b);
+    page=x.page;syncHomeMenu();mark($('nav'),b);
     ['matches','analysis','news','tips','account','favourites','notifications'].forEach(p=>$(p).hidden=p!==page);
     if(page==='favourites')renderFavourites();if(page==='notifications')renderTeamNotifications();
     scrollTo(0,0);
@@ -1143,7 +1156,7 @@ document.addEventListener('click',e=>{
   if(x.follow)toast(mine.includes(x.follow)?'Umeacha kufuata '+x.follow:'Sasa unafuata '+x.follow);
   if(x.follow){mine=mine.includes(x.follow)?mine.filter(n=>n!==x.follow):[...mine,x.follow];save('mine',mine);if(page==='favourites')renderFavourites();if(page==='notifications')renderTeamNotifications()}
   if(x.pref){prefs[x.pref]=!prefs[x.pref];save('prefs',prefs)}
-  if(b.id==='bell'){if(!$('detail').hidden)shut();page='notifications';['matches','analysis','news','tips','account','favourites','notifications'].forEach(p=>$(p).hidden=p!=='notifications');$('controls').hidden=true;renderTeamNotifications();scrollTo(0,0);}
+  if(b.id==='bell'){if(!$('detail').hidden)shut();page='notifications';syncHomeMenu();['matches','analysis','news','tips','account','favourites','notifications'].forEach(p=>$(p).hidden=p!=='notifications');$('controls').hidden=true;renderTeamNotifications();scrollTo(0,0);}
   if(x.share)share(x.share+' kwenye JOSETECH SPORT TIPS');
   if(b.id==='searchBtn'){$('search').hidden=!$('search').hidden;q=$('search').value='';$('search').focus();$('results').hidden=true}
   if(b.id==='google')$('msg').textContent='Google login bado haijaunganishwa. Weka Firebase Auth au Google Identity Services hapa.';
@@ -1162,6 +1175,7 @@ addEventListener('scroll',()=>{
   head.classList.toggle('gone',y>last&&y>80);
   last=y;
 },{passive:true});
+syncHomeMenu();
 showShimmer($('list'),4,'match');
 requestAnimationFrame(()=>{render();extra()});
 </script>
