@@ -512,6 +512,16 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 #appDialogActions button.primary{border-color:var(--accent);background:var(--accent);color:#101112}
 #appDialog[hidden],#appDialogShade[hidden]{display:none!important}
 
+
+/* Complete native list/marker reset — app-wide */
+html,body{list-style:none!important;list-style-image:none!important}
+ul,ol,menu,dir{list-style:none!important;list-style-type:none!important;list-style-image:none!important;margin:0;padding:0}
+li,menu li,dir li{list-style:none!important;list-style-type:none!important;list-style-image:none!important}
+li::marker,ul::marker,ol::marker,menu::marker,summary::marker{content:""!important;font-size:0!important}
+li::-webkit-details-marker,summary::-webkit-details-marker{display:none!important}
+details>summary{display:list-item;list-style:none!important;list-style-type:none!important;cursor:pointer}
+details>summary::marker{content:""!important}
+details>summary::-webkit-details-marker{display:none!important}
 </style>
 </head>
 <body>
