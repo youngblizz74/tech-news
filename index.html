@@ -604,6 +604,16 @@ nav#nav{z-index:6;bottom:calc(10px + env(safe-area-inset-bottom));}
 .crest-mark{font-size:11px;font-weight:800;letter-spacing:-.5px;color:var(--text);text-shadow:0 1px 3px #000}
 .crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
 .crest.has .crest-mark{display:none}
+/* Bottom navigation: prevent labels colliding on narrow screens */
+nav#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:2px;padding:6px 5px calc(6px + env(safe-area-inset-bottom));}
+nav#nav button,nav#nav button.on{min-width:0;width:100%;height:58px;padding:3px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden;}
+nav#nav .label{display:block;width:100%;max-width:100%;font-size:clamp(8px,2.35vw,10px);line-height:1.12;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+nav#nav button[data-page=matches] .ms{width:48px;height:48px;margin-top:-22px;font-size:24px}
+nav#nav button[data-page=matches]{padding-top:0}
+@media(max-width:370px){nav#nav{left:6px;right:6px;gap:0}nav#nav .label{font-size:8px}nav#nav button[data-page=matches] .ms{width:44px;height:44px}}
+/* Dedicated favourites page */
+#favourites .fav-section-title{margin:18px 12px 10px;font-size:16px}
+#favourites .empty-favs{margin:0 12px 12px;padding:18px;border:1px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
@@ -622,6 +632,7 @@ nav#nav{z-index:6;bottom:calc(10px + env(safe-area-inset-bottom));}
   <section id="analysis" hidden><h2 class="title">Uchambuzi</h2><div class="seg" id="kind"><button class="on" data-kind="team">Timu</button><button data-kind="match">Mechi</button><button data-kind="table">Msimamo</button><button data-kind="vs">Linganisha</button></div><div id="pick"></div></section>
 <section id="news" hidden><h2 class="title">Habari</h2><div class="row" id="cats"></div><div id="feed"></div></section>
 <section id="tips" hidden><h2 class="title">Utabiri wa michezo</h2><p class="note">Ukurasa wa kusoma tu. Tafuta mechi au mchezo; prediction itaonekana tu data iliyothibitishwa ikipatikana kutoka kwa mtoa huduma.</p><input id="predictionSearch" class="prediction-search" type="search" placeholder="Tafuta timu, mechi au ligi..." autocomplete="off" aria-label="Tafuta predictions"><div class="row prediction-sports" id="predictionSports"></div><div id="predictionCards" aria-live="polite"></div><section class="league-directory"><h3>League Directory</h3><p class="note">Tafuta ligi kwa nchi na mchezo. Orodha hutegemea ligi zinazopatikana kwa mtoa huduma.</p><input id="leagueSearch" class="prediction-search" type="search" placeholder="Tafuta jina la ligi..." autocomplete="off"><div class="league-filters"><select id="leagueCountry" aria-label="Chagua nchi"><option value="">Nchi zote</option></select><select id="leagueSport" aria-label="Chagua mchezo"><option value="">Michezo yote</option></select></div><p id="leagueStatus" class="note" role="status">Inapakia orodha ya ligi...</p><div id="leagueResults"></div></section></section>
+<section id="favourites" hidden><h2 class="title">Vipendwa</h2><p class="note">Timu unazofuata na mechi ulizoweka nyota zitaonekana hapa.</p><h3 class="fav-section-title">Timu nilizoweka kwenye vipendwa</h3><div id="favouriteTeams"></div><h3 class="fav-section-title">Mechi nilizoweka nyota</h3><div id="favouriteMatches"></div></section>
 <section id="account" hidden><h2 class="title">Wasifu</h2><div class="grid" id="mystats"></div><button class="google" id="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M46 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.400a10.6 10.6 0 0 1-4.6 6.900v5.800h7.400C43.600 37.700 46 31.700 46 24.500z"/><path fill="#34A853" d="M24 47c6.200 0 11.4-2 15.200-5.500l-7.4-5.800c-2 1.400-4.700 2.200-7.8 2.200-6 0-11-4-12.9-9.500H3.500v6C7.3 41.900 15 47 24 47z"/><path fill="#FBBC05" d="M11.100 28.400a13.800 13.800 0 0 1 0-8.800v-6H3.500a23 23 0 0 0 0 20.800z"/><path fill="#EA4335" d="M24 10.100c3.400 0 6.400 1.200 8.800 3.400l6.6-6.600C35.400 3.200 30.200 1 24 1 15 1 7.3 6.1 3.500 13.600l7.6 6c1.9-5.500 6.9-9.500 12.900-9.500z"/></svg>Endelea na Google</button><p class="note" id="msg" role="status"></p>
 <h2>Fuata timu</h2><div class="follow" id="follow"></div>
 <h2>Mipangilio</h2><div id="prefs"></div></section>
@@ -694,6 +705,14 @@ function render(){
    </div>`).join('')).join('')||'<p class="note">Hakuna mechi hapa. Chagua siku nyingine au bonyeza nyota kwenye mechi.</p>';
 }
 function mark(box,el){[...box.children].forEach(b=>b.classList.toggle('on',b===el))}
+function renderFavourites(){
+ const followed=load('mine',[]);
+ const teamBox=$('favouriteTeams'),matchBox=$('favouriteMatches');
+ if(!teamBox||!matchBox)return;
+ teamBox.innerHTML=followed.map(n=>T[n]?'<button class="item" data-team="'+n+'">'+crest(n)+'<span>'+n+'<small>'+LG(n)+'</small></span><span class="ms">chevron_right</span></button>':'').join('')||'<div class="empty-favs">Bado hujafuata timu yoyote. Fungua Uchambuzi → Timu, kisha chagua Fuata.</div>';
+ const starred=data.filter(m=>favs.includes(m.id));
+ matchBox.innerHTML=starred.map(m=>'<button class="item" data-match="'+m.id+'">'+crest(m.h)+'<span>'+m.h+' vs '+m.a+'<small>'+m.l+' · '+m.t+'</small></span><span class="ms">chevron_right</span></button>').join('')||'<div class="empty-favs">Bado hujaweka nyota kwenye mechi yoyote.</div>';
+}
 
 function dates(){
   const d=new Date();d.setDate(d.getDate()+day);
@@ -899,12 +918,13 @@ document.addEventListener('click',e=>{
   if(x.step||x.filter)dates();
   if(x.tab)tab(+x.id,x.tab);
   if(x.deep){const m=data.find(v=>v.id===+x.deep);open_([m.h,m.a],m.h+' vs '+m.a,'Mechi ya '+m.l)}
-  if(x.fav){const id=+x.fav;favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];try{localStorage.setItem('favs',JSON.stringify(favs))}catch{}}
+  if(x.fav){const id=+x.fav;favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];try{localStorage.setItem('favs',JSON.stringify(favs))}catch{};if(page==='favourites')renderFavourites()}
   if(x.page){
     if(!$('detail').hidden)shut();
     side(false);
     page=x.page;mark($('nav'),b);
-    ['matches','analysis','news','tips','account'].forEach(p=>$(p).hidden=p!==page);
+    ['matches','analysis','news','tips','account','favourites'].forEach(p=>$(p).hidden=p!==page);
+    if(page==='favourites')renderFavourites();
     scrollTo(0,0);
     $('controls').hidden=page!=='matches';
   }
@@ -917,12 +937,24 @@ document.addEventListener('click',e=>{
   if(b.id==='back')history.back();
   if(b.id==='menu')side(true);
   if(b.id==='sclose')side(false);
-  if(x.go){side(false);const target=$('nav').querySelector(`[data-page="${x.go==='favs'?'matches':x.go}"]`);if(target)target.click();
-    if(x.go==='favs')$('filters').querySelector('[data-filter=fav]')?.click()}
+  if(x.go){
+    side(false);
+    if(x.go==='favs'){
+      if(!$('detail').hidden)shut();
+      page='favourites';
+      ['matches','analysis','news','tips','account','favourites'].forEach(p=>$(p).hidden=p!=='favourites');
+      $('controls').hidden=true;
+      renderFavourites();
+      scrollTo(0,0);
+    }else{
+      const target=$('nav').querySelector(`[data-page="${x.go}"]`);
+      if(target)target.click();
+    }
+  }
   if(x.cat)cat=x.cat;
   if(x.fav)toast(favs.includes(+x.fav)?'Imeongezwa kwenye Vipendwa':'Imeondolewa kwenye Vipendwa');
   if(x.follow)toast(mine.includes(x.follow)?'Umeacha kufuata '+x.follow:'Sasa unafuata '+x.follow);
-  if(x.follow){mine=mine.includes(x.follow)?mine.filter(n=>n!==x.follow):[...mine,x.follow];save('mine',mine)}
+  if(x.follow){mine=mine.includes(x.follow)?mine.filter(n=>n!==x.follow):[...mine,x.follow];save('mine',mine);if(page==='favourites')renderFavourites()}
   if(x.pref){prefs[x.pref]=!prefs[x.pref];save('prefs',prefs)}
   if(b.id==='bell')toast('Huna arifa mpya');
   if(x.share)share(x.share+' kwenye JOSETECH SPORT TIPS');
