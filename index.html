@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#070b18;--card:#171e1b;--line:#252e2a;--text:#f3f6f4;--mute:#8d9a93;--accent:#c6f432;--live:#ff5d4d}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(120% 320px at 20% 0,#1c4a3b,transparent) no-repeat var(--bg);color:var(--text);font:400 14px/1.45 Outfit,sans-serif;max-width:480px;margin:auto;min-height:100vh;padding-bottom:110px}
+body{background:radial-gradient(120% 320px at 20% 0,#1c4a3b,transparent) no-repeat var(--bg);color:var(--text);font:400 14px/1.45 Poppins,sans-serif;max-width:480px;margin:auto;min-height:100vh;padding-bottom:110px}
 button,input{font:inherit;color:inherit;background:none;border:0}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -190,7 +190,7 @@ header,nav{background:#18191bf5}
 .match .time{animation:none;text-align:center}
 .teams p{display:flex;align-items:center;gap:10px;line-height:2}
 .teams .crest{width:20px;height:22px;box-shadow:none}
-.match .score{font:600 16px/2 Outfit,sans-serif;text-align:right}
+.match .score{font:600 16px/2 Poppins,sans-serif;text-align:right}
 .match.live .score{color:var(--live)}
 .match .fav{position:static;color:var(--mute)}
 .match .fav.on{color:var(--accent)}
@@ -238,7 +238,7 @@ nav button[data-page=matches] .ms{background:var(--accent);color:#101112;border-
 #results{position:fixed;top:calc(82px + env(safe-area-inset-top));left:12px;right:12px;max-width:456px;margin:auto;z-index:4;max-height:60vh;overflow-y:auto;padding:8px 0 1px;background:#18191b;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px #000a}
 .tcard{display:grid;justify-items:center;gap:4px}
 .dots{display:flex;gap:4px;justify-content:center;margin-top:4px}
-.dots i,.key{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 10px Outfit,sans-serif;color:#101112}
+.dots i,.key{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 10px Poppins,sans-serif;color:#101112}
 .key{display:inline-block;width:9px;height:9px;margin-right:8px}
 .W{background:var(--accent)}.D{background:#ffc857}.L{background:#ff5d4d}
 .ring-box{display:flex;align-items:center;justify-content:space-around;margin-top:10px}
@@ -490,7 +490,9 @@ select{background:var(--card-2);border-color:var(--line);border-radius:13px}
 @media(max-width:360px){.stat3d{padding:13px 9px}.stat3d-row{grid-template-columns:36px minmax(0,1fr) 36px;gap:6px}.stat3d-value{font-size:13px}.lineup-pitch{min-height:295px}}
 @media(prefers-reduced-motion:reduce){.stat3d{transform:none}}
 
-\n.language-setting{margin:14px 4px 8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.language-setting label{display:block;margin-bottom:9px;font-size:12px;color:var(--mute);font-weight:600}.language-setting select{width:100%;min-height:46px;border-radius:12px;background:#101112;border:1px solid var(--line);color:var(--text);padding:10px 12px}\n
+
+.language-setting{margin:14px 4px 8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.language-setting label{display:block;margin-bottom:9px;font-size:12px;color:var(--mute);font-weight:600}.language-setting select{width:100%;min-height:46px;border-radius:12px;background:#101112;border:1px solid var(--line);color:var(--text);padding:10px 12px}
+
 /* App-wide native-browser UI replacement */
 ul,ol{list-style:none!important;margin:12px 0;padding:0;display:grid;gap:9px}
 ul>li,ol>li{position:relative;padding:11px 13px 11px 42px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.045);color:var(--text)}
@@ -621,7 +623,10 @@ nav#nav button[data-page=matches]{padding-top:0}
 #mystats .collection-card{width:100%;min-height:104px;text-align:left;cursor:pointer;border:1px solid var(--line)}
 #mystats .collection-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #mystats .collection-card small{display:flex;align-items:center;justify-content:space-between;gap:6px}
-\n/* followed team cards and team-specific in-app updates */\n.followed-team{display:flex;flex-wrap:wrap;gap:8px}.followed-team .followed-name{flex:1;min-width:90px}.team-action{min-height:40px;padding:0 12px;border-radius:12px;font-size:12px;font-weight:600}.team-action.primary{background:var(--accent);color:#101112}.team-action.danger{border:1px solid #ff7a1a;color:#ff9b66}\n
+
+/* followed team cards and team-specific in-app updates */
+.followed-team{display:flex;flex-wrap:wrap;gap:8px}.followed-team .followed-name{flex:1;min-width:90px}.team-action{min-height:40px;padding:0 12px;border-radius:12px;font-size:12px;font-weight:600}.team-action.primary{background:var(--accent);color:#101112}.team-action.danger{border:1px solid #ff7a1a;color:#ff9b66}
+
 /* Lightweight in-page shimmer skeletons */
 .shimmer-list{display:grid;gap:10px;margin:10px 0 14px}
 .shimmer-card{position:relative;overflow:hidden;isolation:isolate;min-height:78px;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(21,27,36,.82)}
@@ -771,6 +776,144 @@ header{
 .sports-source-row button:disabled{opacity:.55}
 .sports-attribution{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:5px 12px 16px;font-size:10px}
 .sports-attribution a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+
+
+/* ===== Responsive layout integrity pass ===== */
+/* Keep the hamburger available even while the floating header is tucked away. */
+body:has(header.gone) #menu{transform:none!important;visibility:visible!important;opacity:1!important}
+#menu{z-index:9!important}
+#side{z-index:20}
+#shade{z-index:19}
+
+/* Stable five-column navigation: labels wrap instead of colliding. */
+nav#nav{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  width:min(100%,480px)!important;
+  min-width:0!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+}
+nav#nav button,nav#nav button.on{
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:58px!important;
+  min-height:58px!important;
+  padding:5px 2px!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  overflow:hidden!important;
+  border-radius:10px!important;
+}
+nav#nav button .ms{
+  width:22px!important;height:22px!important;min-width:22px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;font-size:22px!important;line-height:1!important;
+}
+nav#nav .label{
+  display:block!important;width:100%!important;max-width:100%!important;
+  font-size:clamp(8px,2.35vw,10px)!important;line-height:1.12!important;
+  text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;overflow:hidden!important;
+}
+nav#nav button[data-page=matches] .ms{
+  width:22px!important;height:22px!important;margin:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;color:inherit!important;
+}
+nav#nav button.on,nav#nav button[data-page].on{background:transparent!important;color:var(--accent)!important}
+@media(max-width:370px){
+  nav#nav{padding-left:4px!important;padding-right:4px!important}
+  nav#nav button,nav#nav button.on{height:56px!important;min-height:56px!important;padding:4px 1px!important}
+  nav#nav .label{font-size:8px!important}
+}
+
+/* Match cards retain their original visual language but have safe, shrinkable columns. */
+#matches,#analysis,#news,#tips,#favourites,#notifications,#account,
+#list,.match,.item,.box{min-width:0}
+#list{width:100%;max-width:100%;overflow-x:clip}
+#list>h2{max-width:calc(100% - 24px);margin-left:12px;margin-right:12px;line-height:1.35;overflow-wrap:anywhere}
+.match{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) 24px 36px!important;
+  align-items:center!important;
+  gap:clamp(5px,1.6vw,9px)!important;
+  width:calc(100% - 24px)!important;
+  max-width:456px!important;
+  margin:0 12px 9px!important;
+  padding:12px 9px!important;
+  text-align:left!important;
+  overflow:hidden;
+}
+.match .time{
+  min-width:0!important;width:100%;font-size:10px!important;line-height:1.25!important;
+  text-align:center!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+.match .teams{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:4px!important;min-width:0!important;width:100%!important;
+}
+.match .teams p{
+  display:flex!important;align-items:center!important;gap:6px!important;
+  width:100%!important;min-width:0!important;margin:0!important;
+  font-size:clamp(10px,2.9vw,12px)!important;line-height:1.3!important;
+  text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+.match .teams p .crest{
+  flex:0 0 21px!important;width:21px!important;height:23px!important;
+  min-width:21px!important;margin:0!important;box-shadow:none!important;
+}
+.match .score{
+  display:grid!important;grid-template-rows:repeat(2,minmax(1.3em,auto));
+  align-content:center;gap:2px;min-width:0!important;width:100%;
+  font-size:14px!important;line-height:1.3!important;text-align:center!important;
+}
+.match .score p{min-width:0;margin:0;line-height:1.3;white-space:nowrap}
+.match .fav{
+  position:static!important;justify-self:center;align-self:center;
+  display:grid;place-items:center;width:34px!important;height:38px!important;
+  min-width:0!important;padding:0!important;font-size:20px!important;
+}
+.match.live{padding-top:62px!important}
+.match.live .watch-live{
+  position:absolute!important;top:8px!important;right:10px!important;z-index:2;
+  width:48px!important;height:48px!important;min-width:48px!important;
+  padding:5px!important;display:inline-flex!important;
+}
+.match.live .watch-live-icon{font-size:18px!important;line-height:19px!important}
+.match.live .watch-live-label{font-size:8px!important;line-height:10px!important}
+@media(max-width:360px){
+  .match{grid-template-columns:38px minmax(0,1fr) 21px 32px!important;gap:5px!important;padding:10px 7px!important}
+  .match.live{padding-top:60px!important}
+  .match .teams p{font-size:10px!important;gap:4px!important}
+  .match .teams p .crest{flex-basis:19px!important;width:19px!important;height:21px!important;min-width:19px!important}
+  .match .score{font-size:12px!important}
+  .match .fav{width:30px!important;height:34px!important}
+}
+
+/* Prevent long content from forcing cards and controls wider than the screen. */
+.item>span{min-width:0;overflow-wrap:anywhere}
+.followed-team .followed-name{flex:1 1 100px;min-width:0;overflow-wrap:anywhere}
+.followed-team .team-action{flex:0 0 auto;min-height:40px}
+.seg{min-width:0}
+.seg button{min-width:0;padding-left:5px;padding-right:5px;overflow-wrap:anywhere}
+.league-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.league-filters select{min-width:0;max-width:100%}
+.prediction-card,.league-item{min-width:0;overflow-wrap:anywhere}
+#detail{width:100%;max-width:480px;min-width:0;overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){
+  .page{animation:none!important}
+  .match,.item,nav#nav button{transition:none!important}
+}
 </style>
 </head>
 <body>
